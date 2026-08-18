@@ -1,0 +1,222 @@
+{% load static %}
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm transition-all">
+
+  <!-- Top Fast Delivery Notification Strip -->
+  <div class="bg-gradient-to-r from-brand-navy via-slate-900 to-blue-950 text-white text-[11px] sm:text-xs py-1.5 px-4 font-medium">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1 bg-amber-400/20 text-amber-300 border border-amber-400/30 px-2 py-0.5 rounded-full font-bold text-[10px] uppercase tracking-wider">
+          <i class="fa-solid fa-bolt-lightning text-amber-400"></i> Fast Delivery
+        </span>
+        <span class="hidden sm:inline text-slate-200">⚡ Order online & receive in ~10 mins in Dehri Bazar & nearby areas!</span>
+        <span class="sm:hidden text-slate-200">⚡ ~10 Min Delivery in Dehri</span>
+      </div>
+
+      <div class="flex items-center gap-4 text-slate-300">
+        <a href="tel:{{ shop.phone }}" class="hover:text-amber-300 transition-colors flex items-center gap-1.5 font-semibold">
+          <i class="fa-solid fa-phone text-amber-400 text-[10px]"></i>
+          <span>{{ shop.phone }}</span>
+        </a>
+        <span class="hidden md:inline text-slate-500">|</span>
+        <a href="{{ shop.whatsapp_url }}" target="_blank" rel="noopener" class="hidden md:flex items-center gap-1.5 hover:text-emerald-400 transition-colors">
+          <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+          <span>WhatsApp Us</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header Area (Desktop & Tablet) -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="hidden md:flex items-center justify-between h-20 gap-4 lg:gap-8">
+      
+      <!-- Brand Logo Area -->
+      <a href="{% url 'shop:home' %}" class="flex items-center gap-3 group flex-shrink-0">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-navy via-blue-900 to-blue-600 flex items-center justify-center text-amber-400 shadow-md group-hover:scale-105 transition-transform border border-amber-400/30">
+          <i class="fa-solid fa-mobile-screen-button text-xl"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-heading font-black text-lg lg:text-xl tracking-tight text-brand-navy">
+              SOURABH <span class="text-blue-600">MOBILE</span>
+            </span>
+          </div>
+          <div class="flex items-center gap-1.5 text-[10px] font-bold text-amber-600 uppercase tracking-widest">
+            <span>REPAIRING CENTRE</span>
+            <span class="w-1 h-1 rounded-full bg-amber-500"></span>
+            <span class="text-slate-400 font-normal">DEHRI</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Location Selector Pill -->
+      <button onclick="LocationManager.openModal()" type="button" class="hidden lg:flex items-center gap-2.5 px-3.5 py-2 rounded-2xl bg-slate-100/90 hover:bg-blue-50/80 border border-slate-200 hover:border-blue-300 transition-all text-left group">
+        <div class="w-8 h-8 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center text-xs group-hover:bg-blue-600 group-hover:text-white transition-colors">
+          <i class="fa-solid fa-location-dot"></i>
+        </div>
+        <div class="text-xs">
+          <div class="flex items-center gap-1 text-[11px] font-extrabold text-blue-700 uppercase tracking-wider">
+            <span>DELIVERING IN</span>
+            <span class="current-location-eta bg-emerald-100 text-emerald-800 text-[10px] px-1.5 py-0.2 rounded font-black">10 min</span>
+          </div>
+          <div class="font-bold text-slate-800 flex items-center gap-1">
+            <span class="current-location-text truncate max-w-[130px]">Dehri Bazar</span>
+            <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 group-hover:text-blue-600 transition-transform"></i>
+          </div>
+        </div>
+      </button>
+
+      <!-- Desktop Search Bar with Live Suggestions Dropdown -->
+      <div class="flex-1 max-w-xl relative search-container">
+        <form action="{% url 'shop:shop' %}" method="GET" class="relative">
+          <div class="relative flex items-center">
+            <i class="fa-solid fa-magnifying-glass absolute left-4 text-slate-400 text-sm pointer-events-none"></i>
+            <input 
+              type="text" 
+              name="q" 
+              value="{{ search_query|default:'' }}"
+              autocomplete="off"
+              placeholder="Search mobile accessories, chargers, cables, glass..."
+              class="site-search-input w-full pl-11 pr-24 py-2.5 bg-slate-100 hover:bg-slate-100/70 focus:bg-white text-sm font-medium text-slate-800 rounded-2xl border border-slate-200 focus:border-blue-600 focus:ring-4 focus:ring-blue-100 transition-all outline-none"
+            />
+            
+            {% if search_query %}
+            <button 
+              type="button" 
+              onclick="SearchEngine.clearSearch(this.form); window.location.href='{% url 'shop:shop' %}';" 
+              class="absolute right-20 text-slate-400 hover:text-slate-700 p-1 text-xs"
+              title="Clear Search"
+            >
+              <i class="fa-solid fa-circle-xmark"></i>
+            </button>
+            {% endif %}
+
+            <button type="submit" class="absolute right-1.5 px-4 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition-colors shadow-sm">
+              Search
+            </button>
+          </div>
+
+          <!-- Suggestions Dropdown -->
+          <div class="search-suggestions-dropdown hidden absolute top-full left-0 right-0 mt-2 bg-white rounded-2xl shadow-xl border border-slate-200 p-2 z-50 animate-in fade-in duration-150">
+            <!-- Rendered by SearchEngine.renderSuggestions -->
+          </div>
+        </form>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="flex items-center gap-1 lg:gap-2">
+        <a href="{% url 'shop:home' %}" class="px-3 py-2 rounded-xl text-sm font-bold {% if active_page == 'home' %}text-blue-600 bg-blue-50{% else %}text-slate-700 hover:text-blue-600 hover:bg-slate-50{% endif %} transition-colors">
+          Home
+        </a>
+        <a href="{% url 'shop:shop' %}" class="px-3 py-2 rounded-xl text-sm font-bold {% if active_page == 'shop' %}text-blue-600 bg-blue-50{% else %}text-slate-700 hover:text-blue-600 hover:bg-slate-50{% endif %} transition-colors">
+          Shop
+        </a>
+        <a href="{% url 'shop:repairing' %}" class="px-3 py-2 rounded-xl text-sm font-bold {% if active_page == 'repairing' %}text-amber-600 bg-amber-50{% else %}text-slate-700 hover:text-amber-600 hover:bg-slate-50{% endif %} transition-colors flex items-center gap-1.5">
+          <i class="fa-solid fa-screwdriver-wrench text-xs text-amber-500"></i>
+          Repairing
+        </a>
+        <a href="{% url 'shop:orders' %}" class="px-3 py-2 rounded-xl text-sm font-bold {% if active_page == 'orders' %}text-blue-600 bg-blue-50{% else %}text-slate-700 hover:text-blue-600 hover:bg-slate-50{% endif %} transition-colors">
+          Orders
+        </a>
+      </nav>
+
+      <!-- Cart Button -->
+      <div class="flex items-center gap-3">
+        <button 
+          onclick="openCartDrawer()" 
+          type="button" 
+          class="relative flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all active:scale-95"
+        >
+          <div class="relative">
+            <i class="fa-solid fa-cart-shopping text-base"></i>
+            <span class="cart-badge-count hidden absolute -top-2 -right-2 bg-amber-400 text-slate-950 font-black text-[10px] w-4 h-4 rounded-full flex items-center justify-center border-2 border-white">
+              0
+            </span>
+          </div>
+          <span class="hidden xl:inline">My Cart</span>
+          <span class="cart-total-display bg-white/20 px-2 py-0.5 rounded-lg text-xs font-black">₹0</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Header Area (Phones & Small Tablets) -->
+    <div class="md:hidden py-2.5">
+      
+      <!-- Top Row: Logo, Phone, Cart -->
+      <div class="flex items-center justify-between gap-3 mb-2">
+        <a href="{% url 'shop:home' %}" class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-navy to-blue-600 flex items-center justify-center text-amber-400 shadow-sm border border-amber-400/20">
+            <i class="fa-solid fa-mobile-screen-button text-base"></i>
+          </div>
+          <div>
+            <div class="font-heading font-black text-base tracking-tight text-brand-navy leading-none">
+              SOURABH <span class="text-blue-600">MOBILE</span>
+            </div>
+            <div class="text-[9px] font-bold text-amber-600 tracking-wider">
+              REPAIRING CENTRE • DEHRI
+            </div>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-2">
+          <a href="tel:{{ shop.phone }}" class="w-8 h-8 rounded-xl bg-slate-100 text-slate-800 flex items-center justify-center text-xs font-bold" title="Call Store">
+            <i class="fa-solid fa-phone text-blue-600"></i>
+          </a>
+          <button 
+            onclick="openCartDrawer()" 
+            type="button" 
+            class="relative flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 text-white font-bold text-xs shadow-sm"
+          >
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="cart-badge-count hidden bg-amber-400 text-slate-900 font-black text-[9px] w-3.5 h-3.5 rounded-full flex items-center justify-center">
+              0
+            </span>
+            <span class="cart-total-display text-[11px] font-black">₹0</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Second Row: Delivery Location Bar -->
+      <div class="flex items-center justify-between mb-2 px-1 text-xs">
+        <button onclick="LocationManager.openModal()" type="button" class="flex items-center gap-1.5 text-slate-700 font-bold text-left">
+          <i class="fa-solid fa-location-dot text-blue-600 text-xs"></i>
+          <span class="text-slate-500 font-normal">Delivering to:</span>
+          <span class="current-location-text text-brand-navy underline decoration-blue-400 underline-offset-2 font-bold truncate max-w-[150px]">Dehri Bazar</span>
+          <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
+        </button>
+
+        <span class="inline-flex items-center gap-1 text-[10px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 live-dot"></span>
+          <span>⚡ ~10 MINS</span>
+        </span>
+      </div>
+
+      <!-- Third Row: Mobile Search Bar with Suggestions -->
+      <div class="relative search-container">
+        <form action="{% url 'shop:shop' %}" method="GET" class="relative">
+          <div class="relative flex items-center">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 text-slate-400 text-xs pointer-events-none"></i>
+            <input 
+              type="text" 
+              name="q" 
+              value="{{ search_query|default:'' }}"
+              autocomplete="off"
+              placeholder="Search chargers, tempered glass, cables..."
+              class="site-search-input w-full pl-9 pr-16 py-2 bg-slate-100 focus:bg-white text-xs font-medium text-slate-800 rounded-xl border border-slate-200 focus:border-blue-600 outline-none"
+            />
+            <button type="submit" class="absolute right-1 px-3 py-1 bg-blue-600 text-white rounded-lg text-[11px] font-bold">
+              Search
+            </button>
+          </div>
+
+          <!-- Mobile Dropdown -->
+          <div class="search-suggestions-dropdown hidden absolute top-full left-0 right-0 mt-1 bg-white rounded-2xl shadow-2xl border border-slate-200 p-2 z-50">
+            <!-- Populated dynamically -->
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</header>

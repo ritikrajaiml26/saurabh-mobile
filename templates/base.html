@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>{{ page_title|default:"Sourabh Mobile Shop — 10-Min Delivery & Repairing in Dehri" }}</title>
+  
+  <meta name="description" content="Order chargers, cables, tempered glass, earphones, covers & get phone repair in Dehri Bazar, Dehri-on-Sone with 10-minute local delivery. Call/WhatsApp 9835557572.">
+  <meta name="theme-color" content="#0A192F">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#0A192F',
+              dark: '#07101E',
+              blue: '#0066FF',
+              accent: '#2563EB',
+              gold: '#F59E0B',
+              yellow: '#EAB308',
+              green: '#10B981',
+              light: '#F8FAFC'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            heading: ['Outfit', '"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- FontAwesome 6 Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-600 selection:text-white pb-mobile-nav min-h-screen flex flex-col">
+
+  <!-- Location Selector Modal / Bottom Sheet -->
+  {% include 'includes/location_modal.html' %}
+
+  <!-- Slide-Over Cart Drawer -->
+  {% include 'includes/cart_drawer.html' %}
+
+  <!-- Sticky Navbar (Desktop + Mobile) -->
+  {% include 'includes/navbar.html' %}
+
+  <!-- Main Page Content -->
+  <main class="flex-grow">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  {% include 'includes/footer.html' %}
+
+  <!-- Mobile Bottom Sticky Navigation -->
+  {% include 'includes/mobile_bottom_nav.html' %}
+
+  <!-- Floating Toast Alert Container -->
+  <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Vanilla JS Engine -->
+  <script src="{% static 'js/app.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

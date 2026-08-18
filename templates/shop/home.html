@@ -1,0 +1,453 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="space-y-8 sm:space-y-12 pb-8">
+
+  <!-- =========================================================================
+       1. HERO SECTION (Quick-Commerce 10-Minute Delivery + Shop Showcase)
+       ========================================================================= -->
+  <section class="relative bg-gradient-to-br from-brand-navy via-slate-900 to-blue-950 text-white overflow-hidden pt-6 pb-10 sm:py-14 border-b border-slate-800">
+    
+    <!-- Background Ambient Glow & Tech Grid Accents -->
+    <div class="absolute inset-0 opacity-15 pointer-events-none bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:20px_20px]"></div>
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        
+        <!-- Left Hero Content (7 Cols) -->
+        <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+          
+          <!-- Fast Delivery Badge -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-500/20 to-blue-500/20 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-extrabold shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-amber-400 live-dot"></span>
+            <span>⚡ FAST LOCAL DELIVERY</span>
+            <span class="text-white/40">|</span>
+            <span class="text-slate-200">Dehri Bazar, Bihar</span>
+          </div>
+
+          <!-- Main Heading -->
+          <h1 class="font-heading font-black text-3xl sm:text-5xl lg:text-5xl tracking-tight leading-[1.15] text-white">
+            Mobile Accessories <br class="hidden sm:inline" />
+            <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-sky-300 to-amber-300">
+              Delivered in 10 Minutes
+            </span>
+          </h1>
+
+          <!-- Supporting Text -->
+          <p class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto lg:mx-0 font-normal leading-relaxed">
+            {{ hero_subtitle }} Get doorstep delivery in Dehri or get instant repair with original parts at our shop.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+            <a 
+              href="{% url 'shop:shop' %}" 
+              class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 via-blue-500 to-blue-600 hover:from-blue-500 hover:to-blue-700 text-white font-extrabold text-sm sm:text-base shadow-lg hover:shadow-blue-500/30 transition-all flex items-center gap-2 active:scale-95"
+            >
+              <i class="fa-solid fa-bolt text-amber-300"></i>
+              <span>SHOP NOW</span>
+            </a>
+
+            <a 
+              href="{% url 'shop:repairing' %}" 
+              class="px-5 py-3.5 rounded-2xl bg-slate-800/90 hover:bg-slate-700/90 text-amber-300 hover:text-amber-200 font-bold text-sm sm:text-base border border-amber-400/30 transition-all flex items-center gap-2 active:scale-95 shadow-sm"
+            >
+              <i class="fa-solid fa-screwdriver-wrench text-amber-400"></i>
+              <span>BOOK REPAIR</span>
+            </a>
+
+            <a 
+              href="#category-section" 
+              class="px-4 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-xs sm:text-sm transition-all"
+            >
+              Explore Categories
+            </a>
+          </div>
+
+          <!-- Micro Trust Stats -->
+          <div class="grid grid-cols-3 gap-2 sm:gap-4 pt-3 border-t border-slate-800/80 max-w-md mx-auto lg:mx-0 text-center sm:text-left">
+            <div>
+              <div class="font-heading font-black text-lg sm:text-xl text-amber-400">⚡ 10 Mins</div>
+              <div class="text-[10px] sm:text-xs text-slate-400 font-medium">Avg. Local Delivery</div>
+            </div>
+            <div>
+              <div class="font-heading font-black text-lg sm:text-xl text-blue-400">100%</div>
+              <div class="text-[10px] sm:text-xs text-slate-400 font-medium">Tested Genuine Items</div>
+            </div>
+            <div>
+              <div class="font-heading font-black text-lg sm:text-xl text-emerald-400">4.9 ★</div>
+              <div class="text-[10px] sm:text-xs text-slate-400 font-medium">850+ Dehri Reviews</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Hero Media (5 Cols - Shop Visual with Owner / Banner) -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative mx-auto max-w-sm sm:max-w-md rounded-3xl overflow-hidden shadow-2xl border-2 border-slate-700 bg-slate-800/90 group">
+            
+            <!-- Real Shop Supplied Image Asset -->
+            <img 
+              src="{% static 'images/owner_saurabh.png' %}" 
+              alt="Sourabh Mobile Shop Owner Saurabh" 
+              class="w-full h-auto object-cover group-hover:scale-103 transition-transform duration-500"
+            />
+
+            <!-- Floating Quick Delivery Badge Card -->
+            <div class="absolute bottom-3 left-3 right-3 bg-slate-950/90 backdrop-blur-md p-3 rounded-2xl border border-amber-400/40 shadow-xl flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-black text-base shadow-sm">
+                  ⚡
+                </div>
+                <div>
+                  <div class="font-heading font-extrabold text-xs sm:text-sm text-white">
+                    10-Minute Local Delivery
+                  </div>
+                  <div class="text-[10px] text-amber-300 font-medium">
+                    Dehri Bazar & Nearby Areas
+                  </div>
+                </div>
+              </div>
+
+              <a 
+                href="tel:{{ shop.phone }}" 
+                class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center gap-1 shadow-sm"
+              >
+                <i class="fa-solid fa-phone text-[10px]"></i>
+                <span>Call</span>
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       2. QUICK TRUST STRIP
+       ========================================================================= -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    {% include 'includes/trust_strip.html' %}
+  </section>
+
+  <!-- =========================================================================
+       3. SHOP BY CATEGORY SECTION
+       ========================================================================= -->
+  <section id="category-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    {% include 'includes/category_scroller.html' %}
+  </section>
+
+  <!-- =========================================================================
+       4. POPULAR PRODUCTS (Fast Commerce Grid)
+       ========================================================================= -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between mb-4 sm:mb-6">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+          <h2 class="font-heading font-black text-slate-900 text-lg sm:text-2xl tracking-tight">
+            Popular Mobile Accessories
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 font-medium">
+          Fast-selling chargers, tempered glass, cables & audio gadgets
+        </p>
+      </div>
+
+      <a href="{% url 'shop:shop' %}" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-800 transition-colors">
+        <span>View All</span>
+        <i class="fa-solid fa-arrow-right text-xs"></i>
+      </a>
+    </div>
+
+    <!-- Product Grid: 2 cols on mobile, 3 on tablet, 4 on desktop -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+      {% for product in popular_products %}
+        {% include 'includes/product_card.html' with product=product %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       5. FAST DELIVERY SPOTLIGHT ("Need it quickly? ⚡ 10 MIN")
+       ========================================================================= -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 rounded-3xl p-6 sm:p-8 text-white relative overflow-hidden shadow-xl border border-blue-800/80">
+      
+      <!-- Glow & Badge -->
+      <div class="absolute -right-10 -bottom-10 w-72 h-72 bg-amber-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-xl">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-black uppercase tracking-wider">
+            <i class="fa-solid fa-bolt-lightning"></i>
+            <span>Need it quickly?</span>
+          </div>
+
+          <h3 class="font-heading font-black text-2xl sm:text-3xl text-white tracking-tight leading-tight">
+            Order Your Mobile Accessories & Get Delivery in ~10 Minutes
+          </h3>
+
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+            Forgot your charger? Screen glass cracked? Urgent neckband needed? Our dedicated local riders deliver directly from Sourabh Mobile Shop to your home in Dehri Bazar, Station Road, Pali Road, and Dalmianagar.
+          </p>
+        </div>
+
+        <div class="flex-shrink-0 flex flex-col sm:flex-row gap-3">
+          <a 
+            href="{% url 'shop:shop' %}" 
+            class="px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-black text-sm text-center shadow-lg hover:shadow-amber-400/30 transition-all flex items-center justify-center gap-2 active:scale-95"
+          >
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span>Order with 10-Min Delivery</span>
+          </a>
+          <a 
+            href="tel:{{ shop.phone }}" 
+            class="px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm text-center border border-white/20 transition-all flex items-center justify-center gap-2"
+          >
+            <i class="fa-solid fa-phone text-amber-300"></i>
+            <span>Direct Call Shop</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       6. REPAIRING SERVICES PREVIEW SECTION
+       ========================================================================= -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between mb-4 sm:mb-6">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+          <h2 class="font-heading font-black text-slate-900 text-lg sm:text-2xl tracking-tight">
+            Mobile Repairing Services
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-500 font-medium">
+          Expert mobile repairing, display replacement & UV curved glass in Dehri
+        </p>
+      </div>
+
+      <a href="{% url 'shop:repairing' %}" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-amber-600 hover:text-amber-800 transition-colors">
+        <span>View All Services</span>
+        <i class="fa-solid fa-arrow-right text-xs"></i>
+      </a>
+    </div>
+
+    <!-- Repair Cards Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {% for service in repair_services_preview %}
+      <div class="bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md hover:border-amber-300 transition-all flex flex-col justify-between group">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 group-hover:bg-amber-500 group-hover:text-slate-950 flex items-center justify-center text-xl transition-colors shadow-sm">
+              <i class="fa-solid {{ service.icon }}"></i>
+            </div>
+            <span class="text-[11px] font-extrabold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full">
+              ⏱️ {{ service.time }}
+            </span>
+          </div>
+
+          <h3 class="font-heading font-bold text-slate-900 text-base mb-1 group-hover:text-amber-600 transition-colors">
+            {{ service.title }}
+          </h3>
+          <p class="text-xs text-slate-500 leading-relaxed mb-3">
+            {{ service.description }}
+          </p>
+
+          <ul class="space-y-1 mb-4 text-[11px] text-slate-600 font-medium">
+            {% for feat in service.features %}
+            <li class="flex items-center gap-1.5">
+              <i class="fa-solid fa-check text-emerald-500 text-[10px]"></i>
+              <span>{{ feat }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+          <div>
+            <span class="text-[10px] text-slate-400 font-semibold uppercase">Starting</span>
+            <div class="font-heading font-black text-slate-900 text-base">{{ service.starting_price }}</div>
+          </div>
+
+          <a 
+            href="{% url 'shop:repairing' %}" 
+            class="px-3.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-500 text-amber-800 hover:text-slate-950 font-bold text-xs transition-colors flex items-center gap-1"
+          >
+            <span>Get Estimate</span>
+            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Repairing Banner Graphic from User Assets -->
+    <div class="mt-6 rounded-3xl overflow-hidden border border-slate-200 shadow-md">
+      <img 
+        src="{% static 'images/repair_graphic.png' %}" 
+        alt="Sourabh Mobile Shop Repairing Graphic Banner" 
+        class="w-full h-auto object-cover"
+      />
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       7. STORE SECTION ("Visit Sourabh Mobile Shop")
+       ========================================================================= -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-md">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <!-- Store Info (7 Cols) -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-black uppercase">
+            <i class="fa-solid fa-store"></i>
+            <span>Physical Store & Service Center</span>
+          </div>
+
+          <h2 class="font-heading font-black text-2xl sm:text-3xl text-slate-900 tracking-tight">
+            Visit Sourabh Mobile Shop
+          </h2>
+
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Located in the heart of Dehri Bazar. Walk in for instant mobile repairing, custom phone and laptop lamination, curved screen UV glass fitting, or test out accessories before buying!
+          </p>
+
+          <div class="space-y-2.5 pt-2 text-xs sm:text-sm text-slate-700">
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center flex-shrink-0 text-xs font-bold">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div>
+                <strong class="text-slate-900 block">Address:</strong>
+                <span>{{ shop.address }} ({{ shop.landmark }})</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center flex-shrink-0 text-xs font-bold">
+                <i class="fa-solid fa-phone"></i>
+              </div>
+              <div>
+                <strong class="text-slate-900">Phone:</strong>
+                <a href="tel:{{ shop.phone }}" class="text-blue-600 font-bold hover:underline ml-1">{{ shop.phone }}</a>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center flex-shrink-0 text-xs font-bold">
+                <i class="fa-solid fa-clock"></i>
+              </div>
+              <div>
+                <strong class="text-slate-900">Shop Timings:</strong>
+                <span class="ml-1 text-slate-600">{{ shop.hours }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Store Buttons -->
+          <div class="flex flex-wrap gap-3 pt-3">
+            <a 
+              href="tel:{{ shop.phone }}" 
+              class="px-5 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs sm:text-sm shadow-md transition-all flex items-center gap-2 active:scale-95"
+            >
+              <i class="fa-solid fa-phone"></i>
+              <span>CALL NOW</span>
+            </a>
+
+            <a 
+              href="https://maps.google.com/?q=Dehri+Bazar+Dehri+on+Sone+Bihar" 
+              target="_blank" 
+              rel="noopener" 
+              class="px-5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm transition-all flex items-center gap-2"
+            >
+              <i class="fa-solid fa-diamond-turn-right text-blue-600"></i>
+              <span>GET DIRECTIONS</span>
+            </a>
+
+            <a 
+              href="{{ shop.whatsapp_url }}" 
+              target="_blank" 
+              rel="noopener" 
+              class="px-5 py-2.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs sm:text-sm border border-emerald-200 transition-all flex items-center gap-2"
+            >
+              <i class="fa-brands fa-whatsapp text-emerald-600 text-base"></i>
+              <span>WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Store Image (5 Cols - Physical Sign Asset) -->
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl overflow-hidden shadow-lg border border-slate-200 group">
+            <img 
+              src="{% static 'images/shop_sign.png' %}" 
+              alt="Sourabh Mobile Shop Real Signboard" 
+              class="w-full h-72 sm:h-80 object-cover group-hover:scale-103 transition-transform duration-500"
+            />
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       8. TESTIMONIALS SECTION
+       ========================================================================= -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-xl mx-auto mb-6">
+      <h2 class="font-heading font-black text-slate-900 text-lg sm:text-2xl tracking-tight">
+        Trusted by Dehri on Sone
+      </h2>
+      <p class="text-xs sm:text-sm text-slate-500 font-medium">
+        Hear what our local customers say about our 10-min delivery & mobile repairing
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {% for review in testimonials %}
+      <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex text-amber-400 text-xs">
+              {% for i in "12345" %}
+                <i class="fa-solid fa-star"></i>
+              {% endfor %}
+            </div>
+            <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+              {{ review.tag }}
+            </span>
+          </div>
+
+          <p class="text-xs text-slate-600 leading-relaxed italic mb-3">
+            "{{ review.comment }}"
+          </p>
+        </div>
+
+        <div class="pt-2 border-t border-slate-100 flex items-center gap-2">
+          <div class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center">
+            {{ review.name|slice:":1" }}
+          </div>
+          <div>
+            <div class="font-bold text-xs text-slate-900">{{ review.name }}</div>
+            <div class="text-[10px] text-slate-400 font-medium">{{ review.location }}</div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+</div>
+{% endblock %}

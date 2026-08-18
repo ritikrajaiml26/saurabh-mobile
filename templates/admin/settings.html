@@ -1,0 +1,91 @@
+{% extends 'admin/base_admin.html' %}
+{% load static %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto space-y-6">
+
+  <!-- Header -->
+  <div class="pb-4 border-b border-slate-200">
+    <h1 class="font-heading font-black text-2xl sm:text-3xl text-slate-900 tracking-tight">
+      Store Settings & UPI Configuration
+    </h1>
+    <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
+      Configure store information, direct UPI QR recipient, and delivery parameters for Dehri
+    </p>
+  </div>
+
+  <form onsubmit="event.preventDefault(); Toast.show('Store settings updated successfully!', 'success')" class="space-y-6 text-xs">
+    
+    <!-- 1. Store Profile Details -->
+    <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+      <div class="flex items-center gap-2 font-heading font-black text-slate-900 text-base pb-3 border-b border-slate-100">
+        <i class="fa-solid fa-store text-blue-600"></i>
+        <span>Store Profile & Contact</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block font-bold text-slate-700 uppercase tracking-wider mb-1">Store Name</label>
+          <input type="text" value="{{ shop.name }}" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-semibold text-slate-900" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 uppercase tracking-wider mb-1">Subtitle / Category</label>
+          <input type="text" value="{{ shop.subtitle }}" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-semibold text-slate-900" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 uppercase tracking-wider mb-1">Shop Owner Name</label>
+          <input type="text" value="{{ shop.owner }}" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-semibold text-slate-900" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 uppercase tracking-wider mb-1">Phone / WhatsApp Number</label>
+          <input type="text" value="{{ shop.phone }}" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-semibold text-slate-900" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block font-bold text-slate-700 uppercase tracking-wider mb-1">Store Physical Address</label>
+          <input type="text" value="{{ shop.address }}" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-semibold text-slate-900" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block font-bold text-slate-700 uppercase tracking-wider mb-1">Operating Hours</label>
+          <input type="text" value="{{ shop.hours }}" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-semibold text-slate-900" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Direct UPI & QR Configuration -->
+    <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+      <div class="flex items-center gap-2 font-heading font-black text-slate-900 text-base pb-3 border-b border-slate-100">
+        <i class="fa-solid fa-qrcode text-amber-500"></i>
+        <span>Direct UPI & QR Payment Setup</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block font-bold text-slate-700 uppercase tracking-wider mb-1">Primary Shop UPI ID</label>
+          <input type="text" value="{{ shop.upi_id }}" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-semibold text-slate-900" />
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 uppercase tracking-wider mb-1">UPI Registered Mobile</label>
+          <input type="text" value="9835557572" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-semibold text-slate-900" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block font-bold text-slate-700 uppercase tracking-wider mb-1">Free Delivery Threshold (₹)</label>
+          <input type="number" value="199" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-semibold text-slate-900" />
+          <p class="text-[11px] text-slate-400 mt-1">Orders at or above ₹199 receive FREE ~10 min local delivery in Dehri.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Save Button -->
+    <div class="flex justify-end">
+      <button 
+        type="submit" 
+        class="py-3.5 px-8 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xs shadow-md transition-all active:scale-95"
+      >
+        SAVE STORE SETTINGS
+      </button>
+    </div>
+
+  </form>
+
+</div>
+{% endblock %}

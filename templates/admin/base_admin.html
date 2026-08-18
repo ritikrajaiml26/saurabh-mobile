@@ -1,0 +1,253 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-100">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ page_title|default:"Sourabh Mobile Shop Admin Dashboard" }}</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#0A192F',
+              dark: '#102A43',
+              blue: '#0066FF',
+              accent: '#2563EB',
+              gold: '#F59E0B',
+              goldHover: '#D97706',
+              green: '#10B981',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            heading: ['"Outfit"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+</head>
+<body class="h-full flex flex-col font-sans text-slate-800 antialiased">
+
+  <!-- Mobile Sidebar Backdrop Overlay -->
+  <div 
+    id="admin-sidebar-overlay" 
+    onclick="AdminController.closeMobileSidebar()" 
+    class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm lg:hidden"
+  ></div>
+
+  <div class="flex h-screen overflow-hidden">
+    
+    <!-- =========================================================================
+         ADMIN SIDEBAR (Desktop Fixed & Mobile Slide-in)
+         ========================================================================= -->
+    <aside 
+      id="admin-sidebar" 
+      class="fixed inset-y-0 left-0 z-50 w-64 bg-slate-950 text-white flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-300 ease-in-out border-r border-slate-800"
+    >
+      <div>
+        <!-- Brand Header -->
+        <div class="p-5 border-b border-slate-800 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white font-heading font-black text-lg shadow-md border border-white/20">
+              SM
+            </div>
+            <div>
+              <div class="font-heading font-black text-sm tracking-tight text-white">SOURABH MOBILE</div>
+              <div class="text-[10px] font-bold text-amber-400 tracking-wider">ADMIN PANEL</div>
+            </div>
+          </div>
+
+          <button onclick="AdminController.closeMobileSidebar()" class="lg:hidden text-slate-400 hover:text-white">
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+
+        <!-- Store Location Tag -->
+        <div class="px-5 py-3 bg-slate-900/60 border-b border-slate-800/80 flex items-center justify-between text-[11px]">
+          <span class="text-slate-400 font-medium">📍 Dehri Bazar Store</span>
+          <span class="text-emerald-400 font-bold flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+            Live
+          </span>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="p-3 space-y-1 text-xs font-bold">
+          
+          <a 
+            href="{% url 'shop:admin_dashboard' %}" 
+            class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all {% if admin_active == 'dashboard' %}bg-blue-600 text-white shadow-md{% else %}text-slate-400 hover:text-white hover:bg-slate-900{% endif %}"
+          >
+            <i class="fa-solid fa-chart-pie w-4 text-center"></i>
+            <span>Dashboard</span>
+          </a>
+
+          <a 
+            href="{% url 'shop:admin_orders' %}" 
+            class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-all {% if admin_active == 'orders' %}bg-blue-600 text-white shadow-md{% else %}text-slate-400 hover:text-white hover:bg-slate-900{% endif %}"
+          >
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-bag-shopping w-4 text-center"></i>
+              <span>Orders</span>
+            </div>
+            <span class="bg-amber-400 text-slate-950 text-[10px] font-black px-1.5 py-0.5 rounded-md">
+              3
+            </span>
+          </a>
+
+          <a 
+            href="{% url 'shop:admin_products' %}" 
+            class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all {% if admin_active == 'products' %}bg-blue-600 text-white shadow-md{% else %}text-slate-400 hover:text-white hover:bg-slate-900{% endif %}"
+          >
+            <i class="fa-solid fa-mobile-screen-button w-4 text-center"></i>
+            <span>Products</span>
+          </a>
+
+          <a 
+            href="{% url 'shop:admin_categories' %}" 
+            class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all {% if admin_active == 'categories' %}bg-blue-600 text-white shadow-md{% else %}text-slate-400 hover:text-white hover:bg-slate-900{% endif %}"
+          >
+            <i class="fa-solid fa-layer-group w-4 text-center"></i>
+            <span>Categories</span>
+          </a>
+
+          <a 
+            href="{% url 'shop:admin_repairs' %}" 
+            class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-all {% if admin_active == 'repairs' %}bg-blue-600 text-white shadow-md{% else %}text-slate-400 hover:text-white hover:bg-slate-900{% endif %}"
+          >
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-screwdriver-wrench w-4 text-center"></i>
+              <span>Repair Requests</span>
+            </div>
+            <span class="bg-rose-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-md">
+              New
+            </span>
+          </a>
+
+          <a 
+            href="{% url 'shop:admin_customers' %}" 
+            class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all {% if admin_active == 'customers' %}bg-blue-600 text-white shadow-md{% else %}text-slate-400 hover:text-white hover:bg-slate-900{% endif %}"
+          >
+            <i class="fa-solid fa-users w-4 text-center"></i>
+            <span>Customers</span>
+          </a>
+
+          <a 
+            href="{% url 'shop:admin_settings' %}" 
+            class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all {% if admin_active == 'settings' %}bg-blue-600 text-white shadow-md{% else %}text-slate-400 hover:text-white hover:bg-slate-900{% endif %}"
+          >
+            <i class="fa-solid fa-gear w-4 text-center"></i>
+            <span>Settings</span>
+          </a>
+
+        </nav>
+      </div>
+
+      <!-- Bottom User & Store Link -->
+      <div class="p-4 border-t border-slate-800 space-y-3">
+        <a 
+          href="{% url 'shop:home' %}" 
+          target="_blank" 
+          class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-blue-600/20 hover:bg-blue-600 text-blue-400 hover:text-white text-xs font-bold transition-all border border-blue-500/30"
+        >
+          <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+          <span>View Customer Store</span>
+        </a>
+
+        <div class="flex items-center gap-3 px-2 pt-1 border-b border-slate-800/80 pb-2">
+          <div class="w-8 h-8 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center font-bold text-xs">
+            SK
+          </div>
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-white truncate">सौरभ (Sourabh)</div>
+            <div class="text-[10px] text-slate-400 font-medium truncate">Owner • 9835557572</div>
+          </div>
+        </div>
+
+        <div class="px-2 pt-1 text-[10px] text-slate-400 text-center">
+          Developed by <strong class="text-amber-400">Ritik Raj</strong> • <a href="tel:7643905649" class="text-blue-400 hover:underline">7643905649</a>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- =========================================================================
+         MAIN CONTENT AREA & TOPBAR
+         ========================================================================= -->
+    <div class="flex-1 flex flex-col overflow-y-auto">
+      
+      <!-- Topbar Header -->
+      <header class="bg-white border-b border-slate-200 px-4 sm:px-6 py-3.5 flex items-center justify-between sticky top-0 z-30 shadow-xs">
+        
+        <!-- Left: Mobile Trigger & Page Title -->
+        <div class="flex items-center gap-3">
+          <button 
+            type="button" 
+            onclick="AdminController.toggleMobileSidebar()" 
+            class="lg:hidden w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center hover:bg-slate-200"
+          >
+            <i class="fa-solid fa-bars text-sm"></i>
+          </button>
+
+          <div>
+            <h1 class="font-heading font-black text-slate-900 text-lg sm:text-xl leading-tight">
+              Sourabh Mobile Shop <span class="text-blue-600 font-bold text-sm hidden sm:inline">• Admin Dashboard</span>
+            </h1>
+            <div class="text-[11px] text-slate-500 font-medium hidden sm:block">
+              Dehri Bazar, Dehri-on-Sone, Bihar • ⚡ 10–15 Min Local Delivery Management
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Status Badge & Profile Dropdown -->
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1 rounded-full text-xs font-bold">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 live-dot"></span>
+            <span class="hidden sm:inline">Store Open</span>
+          </span>
+
+          <a 
+            href="{% url 'shop:admin_settings' %}" 
+            class="w-9 h-9 rounded-xl bg-slate-100 text-slate-600 hover:text-slate-900 hover:bg-slate-200 flex items-center justify-center transition-colors"
+            title="Settings"
+          >
+            <i class="fa-solid fa-gear text-sm"></i>
+          </a>
+        </div>
+
+      </header>
+
+      <!-- Main Body Container -->
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 space-y-6">
+        {% block content %}{% endblock %}
+      </main>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Admin Controller Script -->
+  <script src="{% static 'js/app.js' %}"></script>
+  <script src="{% static 'js/admin.js' %}"></script>
+
+</body>
+</html>

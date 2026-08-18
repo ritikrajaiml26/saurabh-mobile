@@ -1,0 +1,236 @@
+{% extends 'admin/base_admin.html' %}
+{% load static %}
+
+{% block content %}
+<div class="space-y-6">
+
+  <!-- =========================================================================
+       KPI STATS GRID (Today's Orders, Pending Payments, Confirmed, Preparing, Out for Delivery, Delivered, Total Sales)
+       ========================================================================= -->
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3 sm:gap-4">
+    
+    <!-- 1. Today's Orders -->
+    <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm space-y-1">
+      <div class="flex items-center justify-between text-slate-400 text-xs font-bold uppercase tracking-wider">
+        <span>Today's Orders</span>
+        <i class="fa-solid fa-bag-shopping text-blue-600"></i>
+      </div>
+      <div class="font-heading font-black text-2xl text-slate-900">{{ stats.today_orders }}</div>
+      <div class="text-[10px] text-emerald-600 font-bold">+4 from yesterday</div>
+    </div>
+
+    <!-- 2. Pending Payments -->
+    <div class="bg-white p-4 rounded-2xl border border-amber-300 shadow-sm space-y-1 bg-amber-50/30">
+      <div class="flex items-center justify-between text-amber-800 text-xs font-bold uppercase tracking-wider">
+        <span>Pending UPI</span>
+        <i class="fa-solid fa-hourglass-half text-amber-500"></i>
+      </div>
+      <div class="font-heading font-black text-2xl text-amber-900">{{ stats.pending_payments }}</div>
+      <div class="text-[10px] text-amber-700 font-bold">Needs Verification</div>
+    </div>
+
+    <!-- 3. Confirmed Orders -->
+    <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm space-y-1">
+      <div class="flex items-center justify-between text-slate-400 text-xs font-bold uppercase tracking-wider">
+        <span>Confirmed</span>
+        <i class="fa-solid fa-circle-check text-indigo-600"></i>
+      </div>
+      <div class="font-heading font-black text-2xl text-slate-900">{{ stats.confirmed_orders }}</div>
+      <div class="text-[10px] text-slate-500 font-semibold">In queue</div>
+    </div>
+
+    <!-- 4. Preparing Orders -->
+    <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm space-y-1">
+      <div class="flex items-center justify-between text-slate-400 text-xs font-bold uppercase tracking-wider">
+        <span>Preparing</span>
+        <i class="fa-solid fa-box-open text-blue-600"></i>
+      </div>
+      <div class="font-heading font-black text-2xl text-blue-700">{{ stats.preparing_orders }}</div>
+      <div class="text-[10px] text-blue-600 font-semibold">Packing at Shop</div>
+    </div>
+
+    <!-- 5. Out for Delivery -->
+    <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm space-y-1">
+      <div class="flex items-center justify-between text-slate-400 text-xs font-bold uppercase tracking-wider">
+        <span>On Delivery</span>
+        <i class="fa-solid fa-motorcycle text-amber-500"></i>
+      </div>
+      <div class="font-heading font-black text-2xl text-slate-900">{{ stats.out_for_delivery }}</div>
+      <div class="text-[10px] text-slate-500 font-semibold">Local partner</div>
+    </div>
+
+    <!-- 6. Delivered Today -->
+    <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm space-y-1">
+      <div class="flex items-center justify-between text-slate-400 text-xs font-bold uppercase tracking-wider">
+        <span>Delivered</span>
+        <i class="fa-solid fa-house-circle-check text-emerald-600"></i>
+      </div>
+      <div class="font-heading font-black text-2xl text-emerald-700">{{ stats.delivered_today }}</div>
+      <div class="text-[10px] text-emerald-600 font-bold">100% On-time</div>
+    </div>
+
+    <!-- 7. Total Sales -->
+    <div class="bg-gradient-to-br from-blue-900 to-slate-950 p-4 rounded-2xl border border-blue-800 shadow-md space-y-1 text-white col-span-2 sm:col-span-1">
+      <div class="flex items-center justify-between text-blue-200 text-xs font-bold uppercase tracking-wider">
+        <span>Total Sales</span>
+        <i class="fa-solid fa-indian-rupee-sign text-amber-400"></i>
+      </div>
+      <div class="font-heading font-black text-2xl text-amber-300">{{ stats.total_sales }}</div>
+      <div class="text-[10px] text-slate-300">Today's Revenue</div>
+    </div>
+
+  </div>
+
+  <!-- =========================================================================
+       RECENT ORDERS & REPAIR OVERVIEW SECTION
+       ========================================================================= -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    
+    <!-- Left: Recent Orders Table (8 cols) -->
+    <div class="lg:col-span-8 bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+      
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div>
+          <h2 class="font-heading font-black text-slate-900 text-lg">
+            Recent Quick-Commerce Orders
+          </h2>
+          <p class="text-xs text-slate-500 font-medium">Orders placed for 10–15 min local delivery</p>
+        </div>
+
+        <a href="{% url 'shop:admin_orders' %}" class="text-xs text-blue-600 font-bold hover:underline">
+          View All (18) →
+        </a>
+      </div>
+
+      <!-- Orders Table -->
+      <div class="overflow-x-auto no-scrollbar">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="border-b border-slate-200 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+              <th class="py-2.5 px-3">Order ID</th>
+              <th class="py-2.5 px-3">Customer</th>
+              <th class="py-2.5 px-3">Items</th>
+              <th class="py-2.5 px-3">Amount</th>
+              <th class="py-2.5 px-3">Payment</th>
+              <th class="py-2.5 px-3">Status</th>
+              <th class="py-2.5 px-3 text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
+            {% for order in recent_orders %}
+            <tr class="hover:bg-slate-50 transition-colors">
+              <td class="py-3 px-3 font-heading font-black text-slate-900">
+                #{{ order.id }}
+                <div class="text-[10px] text-slate-400 font-normal">{{ order.time }}</div>
+              </td>
+              <td class="py-3 px-3">
+                <div class="font-bold text-slate-900">{{ order.customer_name }}</div>
+                <div class="text-[10px] text-slate-500">📞 {{ order.phone }}</div>
+                <div class="text-[10px] text-blue-600">📍 {{ order.location }}</div>
+              </td>
+              <td class="py-3 px-3">
+                <span class="font-bold">{{ order.items_count }}</span> Items
+              </td>
+              <td class="py-3 px-3 font-heading font-black text-slate-900 text-sm">
+                ₹{{ order.amount }}
+              </td>
+              <td class="py-3 px-3" id="row-payment-{{ order.id }}">
+                {% if order.payment_status == 'Payment Verified' %}
+                <span class="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                  <i class="fa-solid fa-check"></i> Verified
+                </span>
+                {% else %}
+                <span class="inline-flex items-center gap-1 text-[10px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">
+                  <i class="fa-solid fa-hourglass-half"></i> Pending
+                </span>
+                {% endif %}
+              </td>
+              <td class="py-3 px-3">
+                <span id="row-status-{{ order.id }}" class="text-[11px] font-bold px-2 py-0.5 rounded-lg {% if order.order_status == 'New Order' %}bg-blue-50 text-blue-700{% elif order.order_status == 'Preparing' %}bg-purple-50 text-purple-700{% elif order.order_status == 'Out for Delivery' %}bg-amber-50 text-amber-700{% else %}bg-emerald-50 text-emerald-700{% endif %}">
+                  {{ order.order_status }}
+                </span>
+              </td>
+              <td class="py-3 px-3 text-right">
+                <button 
+                  type="button"
+                  onclick='AdminController.viewOrder({{ order|escapejs }})' 
+                  class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-[11px] shadow-sm transition-all"
+                >
+                  VIEW
+                </button>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <!-- Right: Recent Repair Requests & Quick Shortcuts (4 cols) -->
+    <div class="lg:col-span-4 space-y-6">
+      
+      <!-- Repair Requests Card -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div class="flex items-center gap-2 font-heading font-black text-slate-900 text-base">
+            <i class="fa-solid fa-screwdriver-wrench text-amber-500"></i>
+            <span>Repair Requests</span>
+          </div>
+          <a href="{% url 'shop:admin_repairs' %}" class="text-xs text-blue-600 font-bold hover:underline">
+            All →
+          </a>
+        </div>
+
+        <div class="space-y-3">
+          {% for rep in recent_repairs %}
+          <div class="p-3 bg-slate-50 rounded-2xl border border-slate-100 space-y-1.5 hover:bg-slate-100/80 transition-colors">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-slate-900">{{ rep.customer_name }}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full {% if rep.status == 'New' %}bg-rose-100 text-rose-800{% elif rep.status == 'Completed' %}bg-emerald-100 text-emerald-800{% else %}bg-amber-100 text-amber-800{% endif %}">
+                {{ rep.status }}
+              </span>
+            </div>
+            <div class="text-[11px] text-blue-700 font-bold">
+              📱 {{ rep.device }}
+            </div>
+            <div class="text-[10px] text-slate-500 font-medium">
+              Problem: {{ rep.problem }}
+            </div>
+            <div class="flex items-center justify-between pt-1 border-t border-slate-200/60 text-[10px]">
+              <span class="text-slate-400">📞 {{ rep.phone }}</span>
+              <a href="tel:{{ rep.phone }}" class="text-blue-600 font-bold hover:underline">Call Customer</a>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Quick Action Shortcuts -->
+      <div class="bg-gradient-to-br from-slate-900 to-brand-navy p-5 rounded-3xl text-white space-y-3 border border-slate-800">
+        <h3 class="font-heading font-bold text-sm text-amber-400 uppercase tracking-wider">
+          Quick Shop Actions
+        </h3>
+
+        <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+          <a href="{% url 'shop:admin_products' %}" class="p-3 rounded-2xl bg-white/10 hover:bg-white/20 text-center transition-colors">
+            <i class="fa-solid fa-plus block text-base text-blue-400 mb-1"></i>
+            Add Product
+          </a>
+          <a href="{% url 'shop:admin_settings' %}" class="p-3 rounded-2xl bg-white/10 hover:bg-white/20 text-center transition-colors">
+            <i class="fa-solid fa-qrcode block text-base text-amber-400 mb-1"></i>
+            Shop UPI
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Interactive Order Details Modal Include -->
+{% include 'admin/includes/order_modal.html' %}
+
+{% endblock %}

@@ -1,0 +1,408 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+  <!-- =========================================================================
+       PAGE HEADER & BREADCRUMBS
+       ========================================================================= -->
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+    <div>
+      <div class="flex items-center gap-2 text-xs text-slate-500 mb-1">
+        <a href="{% url 'shop:home' %}" class="hover:text-blue-600 font-medium">Home</a>
+        <i class="fa-solid fa-chevron-right text-[9px]"></i>
+        <span class="text-slate-800 font-bold">Shop Mobile Accessories</span>
+        {% if active_category_obj %}
+        <i class="fa-solid fa-chevron-right text-[9px]"></i>
+        <span class="text-blue-600 font-bold">{{ active_category_obj.name }}</span>
+        {% endif %}
+      </div>
+
+      <h1 class="font-heading font-black text-2xl sm:text-3xl text-slate-900 tracking-tight">
+        {% if active_category_obj %}
+          {{ active_category_obj.name }}
+        {% else %}
+          Shop Mobile Accessories
+        {% endif %}
+      </h1>
+      
+      <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
+        ⚡ 10-Minute Doorstep Delivery across Dehri Bazar, Pali Road, Station Road & Dalmianagar
+      </p>
+    </div>
+
+    <!-- Live Meta Pills -->
+    <div class="flex items-center gap-2">
+      <span class="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200">
+        {{ total_count }} {{ total_count|pluralize:"Item,Items" }} Available
+      </span>
+      <span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200 flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 live-dot"></span>
+        <span>⚡ Ready in Dehri</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       CATEGORY HORIZONTAL NAVIGATION PILLS (All 13-14 Categories)
+       ========================================================================= -->
+  <div class="space-y-2">
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 pt-1">
+      <a 
+        href="{% url 'shop:shop' %}{% if search_query %}?q={{ search_query }}{% endif %}" 
+        class="px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 {% if selected_category == 'all' or not selected_category %}bg-brand-navy text-white shadow-md{% else %}bg-white text-slate-700 border border-slate-200 hover:bg-slate-50{% endif %}"
+      >
+        <i class="fa-solid fa-border-all text-xs"></i>
+        <span>All Products</span>
+      </a>
+
+      {% for cat in categories %}
+      <a 
+        href="{% url 'shop:shop' %}?category={{ cat.slug }}{% if search_query %}&q={{ search_query }}{% endif %}{% if selected_brand != 'all' %}&brand={{ selected_brand }}{% endif %}{% if selected_price != 'all' %}&price={{ selected_price }}{% endif %}" 
+        class="px-3.5 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 {% if selected_category == cat.slug %}bg-blue-600 text-white shadow-md{% else %}bg-white text-slate-700 border border-slate-200 hover:bg-blue-50 hover:text-blue-600 hover:border-blue-300{% endif %}"
+      >
+        <i class="fa-solid {{ cat.icon }} text-xs opacity-80"></i>
+        <span>{{ cat.name }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MAIN SHOP LAYOUT: FILTERS SIDEBAR + PRODUCTS GRID
+       ========================================================================= -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    
+    <!-- DESKTOP FILTER SIDEBAR (3 cols) -->
+    <aside class="hidden lg:block lg:col-span-3 bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-6 sticky top-24">
+      
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div class="flex items-center gap-2 font-heading font-black text-slate-900 text-base">
+          <i class="fa-solid fa-sliders text-blue-600"></i>
+          <span>Filter Products</span>
+        </div>
+
+        {% if active_filter_count > 0 %}
+        <a href="{% url 'shop:shop' %}" class="text-xs text-rose-500 hover:underline font-bold">
+          Reset ({{ active_filter_count }})
+        </a>
+        {% endif %}
+      </div>
+
+      <!-- Filter Form -->
+      <form method="GET" action="{% url 'shop:shop' %}" id="desktop-filter-form" class="space-y-5">
+        {% if search_query %}
+          <input type="hidden" name="q" value="{{ search_query }}">
+        {% endif %}
+        {% if sort_by %}
+          <input type="hidden" name="sort" value="{{ sort_by }}">
+        {% endif %}
+
+        <!-- 1. Category Filter -->
+        <div class="space-y-2">
+          <label class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+            Category
+          </label>
+          <div class="space-y-1 max-h-48 overflow-y-auto no-scrollbar pr-1">
+            <label class="flex items-center justify-between p-1.5 rounded-xl hover:bg-slate-50 cursor-pointer text-xs font-medium text-slate-700">
+              <span class="flex items-center gap-2">
+                <input type="radio" name="category" value="all" onchange="this.form.submit()" {% if selected_category == 'all' or not selected_category %}checked{% endif %} class="text-blue-600 focus:ring-blue-500">
+                <span>All Categories</span>
+              </span>
+            </label>
+            {% for cat in categories %}
+            <label class="flex items-center justify-between p-1.5 rounded-xl hover:bg-slate-50 cursor-pointer text-xs font-medium text-slate-700">
+              <span class="flex items-center gap-2">
+                <input type="radio" name="category" value="{{ cat.slug }}" onchange="this.form.submit()" {% if selected_category == cat.slug %}checked{% endif %} class="text-blue-600 focus:ring-blue-500">
+                <span>{{ cat.name }}</span>
+              </span>
+            </label>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- 2. Brand Filter -->
+        <div class="space-y-2 pt-3 border-t border-slate-100">
+          <label class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+            Brand
+          </label>
+          <div class="space-y-1">
+            <label class="flex items-center justify-between p-1.5 rounded-xl hover:bg-slate-50 cursor-pointer text-xs font-medium text-slate-700">
+              <span class="flex items-center gap-2">
+                <input type="radio" name="brand" value="all" onchange="this.form.submit()" {% if selected_brand == 'all' or not selected_brand %}checked{% endif %} class="text-blue-600 focus:ring-blue-500">
+                <span>All Brands</span>
+              </span>
+            </label>
+            {% for b in brands %}
+            <label class="flex items-center justify-between p-1.5 rounded-xl hover:bg-slate-50 cursor-pointer text-xs font-medium text-slate-700">
+              <span class="flex items-center gap-2">
+                <input type="radio" name="brand" value="{{ b }}" onchange="this.form.submit()" {% if selected_brand == b %}checked{% endif %} class="text-blue-600 focus:ring-blue-500">
+                <span>{{ b }}</span>
+              </span>
+            </label>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- 3. Price Range Filter -->
+        <div class="space-y-2 pt-3 border-t border-slate-100">
+          <label class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+            Price Range
+          </label>
+          <div class="space-y-1">
+            {% for pr in price_ranges %}
+            <label class="flex items-center justify-between p-1.5 rounded-xl hover:bg-slate-50 cursor-pointer text-xs font-medium text-slate-700">
+              <span class="flex items-center gap-2">
+                <input type="radio" name="price" value="{{ pr.id }}" onchange="this.form.submit()" {% if selected_price == pr.id or not selected_price and forloop.first %}checked{% endif %} class="text-blue-600 focus:ring-blue-500">
+                <span>{{ pr.label }}</span>
+              </span>
+            </label>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- 4. Fast Delivery & In Stock Flags -->
+        <div class="space-y-2 pt-3 border-t border-slate-100">
+          <label class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+            Availability
+          </label>
+          <div class="space-y-2">
+            <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+              <input type="checkbox" name="fast_delivery" value="1" onchange="this.form.submit()" {% if fast_delivery_only %}checked{% endif %} class="rounded text-blue-600 focus:ring-blue-500">
+              <span>⚡ 10-Min Fast Delivery</span>
+            </label>
+            <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+              <input type="checkbox" name="in_stock" value="1" onchange="this.form.submit()" {% if in_stock_only %}checked{% endif %} class="rounded text-blue-600 focus:ring-blue-500">
+              <span>In Stock Only</span>
+            </label>
+          </div>
+        </div>
+
+      </form>
+    </aside>
+
+    <!-- MAIN PRODUCT CATALOG AREA (9 cols on Desktop) -->
+    <main class="lg:col-span-9 space-y-4">
+      
+      <!-- Top Control Bar (Search Info, Active Filter Pills & Sort Selector) -->
+      <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+        
+        <!-- Left: Search Status or Filter Trigger -->
+        <div class="w-full sm:w-auto flex items-center gap-2">
+          
+          <!-- Mobile Filter Button Trigger (Visible on Mobile/Tablet) -->
+          <button 
+            onclick="openMobileFilterDrawer()" 
+            type="button" 
+            class="lg:hidden px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-extrabold text-xs flex items-center gap-2 border border-blue-200"
+          >
+            <i class="fa-solid fa-sliders"></i>
+            <span>Filters</span>
+            {% if active_filter_count > 0 %}
+            <span class="w-4 h-4 rounded-full bg-blue-600 text-white text-[10px] flex items-center justify-center font-bold">
+              {{ active_filter_count }}
+            </span>
+            {% endif %}
+          </button>
+
+          <!-- Search Feedback or Item Count -->
+          <div class="text-xs">
+            {% if search_query %}
+            <span class="font-medium text-slate-600">Matching: <strong class="text-blue-600 font-bold">"{{ search_query }}"</strong></span>
+            <a href="{% url 'shop:shop' %}" class="text-rose-500 hover:underline font-bold text-[11px] ml-1.5">
+              <i class="fa-solid fa-circle-xmark"></i> Clear Search
+            </a>
+            {% else %}
+            <span class="text-slate-500 font-medium">Showing {{ total_count }} verified accessories</span>
+            {% endif %}
+          </div>
+
+        </div>
+
+        <!-- Right: Sort By Dropdown -->
+        <div class="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-2">
+          <span class="text-xs text-slate-400 font-semibold whitespace-nowrap">Sort:</span>
+          
+          <form method="GET" action="{% url 'shop:shop' %}" class="flex items-center gap-2">
+            {% if selected_category and selected_category != 'all' %}
+              <input type="hidden" name="category" value="{{ selected_category }}">
+            {% endif %}
+            {% if selected_brand and selected_brand != 'all' %}
+              <input type="hidden" name="brand" value="{{ selected_brand }}">
+            {% endif %}
+            {% if selected_price and selected_price != 'all' %}
+              <input type="hidden" name="price" value="{{ selected_price }}">
+            {% endif %}
+            {% if in_stock_only %}
+              <input type="hidden" name="in_stock" value="1">
+            {% endif %}
+            {% if fast_delivery_only %}
+              <input type="hidden" name="fast_delivery" value="1">
+            {% endif %}
+            {% if search_query %}
+              <input type="hidden" name="q" value="{{ search_query }}">
+            {% endif %}
+
+            <select 
+              name="sort" 
+              onchange="this.form.submit()" 
+              class="bg-slate-100 border border-slate-200 text-slate-800 text-xs font-bold rounded-xl px-3 py-1.5 outline-none focus:border-blue-600 focus:bg-white transition-all cursor-pointer"
+            >
+              <option value="popular" {% if sort_by == 'popular' %}selected{% endif %}>Most Popular</option>
+              <option value="price_low" {% if sort_by == 'price_low' %}selected{% endif %}>Price: Low to High</option>
+              <option value="price_high" {% if sort_by == 'price_high' %}selected{% endif %}>Price: High to Low</option>
+              <option value="rating" {% if sort_by == 'rating' %}selected{% endif %}>Customer Rating</option>
+              <option value="newest" {% if sort_by == 'newest' %}selected{% endif %}>Newest First</option>
+            </select>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Active Filter Tags Display (if any) -->
+      {% if active_filter_count > 0 or search_query %}
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        <span class="text-[11px] font-bold text-slate-400 uppercase">Active:</span>
+
+        {% if selected_category != 'all' and active_category_obj %}
+        <span class="inline-flex items-center gap-1 bg-blue-50 text-blue-800 text-xs font-bold px-2.5 py-1 rounded-xl border border-blue-200">
+          <span>Category: {{ active_category_obj.name }}</span>
+          <a href="{% url 'shop:shop' %}?category=all{% if search_query %}&q={{ search_query }}{% endif %}" class="text-blue-500 hover:text-blue-800 ml-1">×</a>
+        </span>
+        {% endif %}
+
+        {% if selected_brand != 'all' %}
+        <span class="inline-flex items-center gap-1 bg-blue-50 text-blue-800 text-xs font-bold px-2.5 py-1 rounded-xl border border-blue-200">
+          <span>Brand: {{ selected_brand }}</span>
+          <a href="{% url 'shop:shop' %}?category={{ selected_category }}&brand=all" class="text-blue-500 hover:text-blue-800 ml-1">×</a>
+        </span>
+        {% endif %}
+
+        {% if selected_price != 'all' %}
+        <span class="inline-flex items-center gap-1 bg-blue-50 text-blue-800 text-xs font-bold px-2.5 py-1 rounded-xl border border-blue-200">
+          <span>Price Filter</span>
+          <a href="{% url 'shop:shop' %}?category={{ selected_category }}&price=all" class="text-blue-500 hover:text-blue-800 ml-1">×</a>
+        </span>
+        {% endif %}
+
+        <a href="{% url 'shop:shop' %}" class="text-xs text-rose-500 hover:underline font-bold ml-auto">
+          Clear All
+        </a>
+      </div>
+      {% endif %}
+
+      <!-- Products Grid: 4-col desktop, 3-col tablet, 2-col mobile -->
+      {% if products %}
+      <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-4">
+        {% for product in products %}
+          {% include 'includes/product_card.html' with product=product %}
+        {% endfor %}
+      </div>
+      {% else %}
+      
+      <!-- Empty State -->
+      <div class="bg-white rounded-3xl p-12 text-center border border-slate-200 shadow-sm space-y-4 max-w-lg mx-auto">
+        <div class="w-20 h-20 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center text-3xl mx-auto shadow-inner">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+        <h3 class="font-heading font-black text-slate-900 text-xl">No accessories found</h3>
+        <p class="text-xs text-slate-500 max-w-sm mx-auto font-medium">
+          We couldn't find any products matching your selected filters. Try clearing your filters or searching for "chargers", "cables", "tempered glass".
+        </p>
+        <a 
+          href="{% url 'shop:shop' %}" 
+          class="inline-block px-6 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs shadow-md transition-all"
+        >
+          Reset All Filters
+        </a>
+      </div>
+      {% endif %}
+
+    </main>
+  </div>
+
+</div>
+
+<!-- =========================================================================
+     MOBILE FILTER BOTTOM SHEET / DRAWER
+     ========================================================================= -->
+<div id="mobile-filter-drawer" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-end justify-center p-0">
+  <div onclick="closeMobileFilterDrawer()" class="fixed inset-0"></div>
+
+  <div class="relative w-full bg-white rounded-t-3xl shadow-2xl p-6 z-10 max-h-[85vh] overflow-y-auto space-y-5 animate-in slide-in-from-bottom duration-200">
+    
+    <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+      <div class="flex items-center gap-2 font-heading font-black text-slate-900 text-lg">
+        <i class="fa-solid fa-sliders text-blue-600"></i>
+        <span>Filter Products</span>
+      </div>
+      <button onclick="closeMobileFilterDrawer()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Filter Form -->
+    <form method="GET" action="{% url 'shop:shop' %}" class="space-y-5">
+      {% if search_query %}
+        <input type="hidden" name="q" value="{{ search_query }}">
+      {% endif %}
+      {% if sort_by %}
+        <input type="hidden" name="sort" value="{{ sort_by }}">
+      {% endif %}
+
+      <!-- Category Filter -->
+      <div class="space-y-2">
+        <label class="block text-xs font-bold uppercase text-slate-500">Category</label>
+        <select name="category" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-800">
+          <option value="all">All Categories</option>
+          {% for cat in categories %}
+            <option value="{{ cat.slug }}" {% if selected_category == cat.slug %}selected{% endif %}>{{ cat.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- Brand Filter -->
+      <div class="space-y-2">
+        <label class="block text-xs font-bold uppercase text-slate-500">Brand</label>
+        <select name="brand" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-800">
+          <option value="all">All Brands</option>
+          {% for b in brands %}
+            <option value="{{ b }}" {% if selected_brand == b %}selected{% endif %}>{{ b }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- Price Filter -->
+      <div class="space-y-2">
+        <label class="block text-xs font-bold uppercase text-slate-500">Price Range</label>
+        <select name="price" class="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-800">
+          {% for pr in price_ranges %}
+            <option value="{{ pr.id }}" {% if selected_price == pr.id %}selected{% endif %}>{{ pr.label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- Checkboxes -->
+      <div class="space-y-2 pt-2 border-t border-slate-100">
+        <label class="flex items-center gap-2 text-xs font-bold text-slate-700">
+          <input type="checkbox" name="fast_delivery" value="1" {% if fast_delivery_only %}checked{% endif %} class="rounded text-blue-600">
+          <span>⚡ 10-Min Fast Delivery Only</span>
+        </label>
+        <label class="flex items-center gap-2 text-xs font-bold text-slate-700">
+          <input type="checkbox" name="in_stock" value="1" {% if in_stock_only %}checked{% endif %} class="rounded text-blue-600">
+          <span>In Stock Only</span>
+        </label>
+      </div>
+
+      <!-- Apply Button -->
+      <div class="pt-3">
+        <button type="submit" class="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm rounded-2xl shadow-lg">
+          Apply Filters
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
+{% endblock %}

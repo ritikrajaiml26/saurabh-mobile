@@ -1,0 +1,87 @@
+{% load static %}
+
+<!-- Mobile Floating Sticky Cart Bar (Appears when cart has items) -->
+<div id="mobile-sticky-cart-bar" class="hidden md:hidden fixed bottom-16 left-3 right-3 z-40 animate-in slide-in-from-bottom duration-200">
+  <div class="bg-gradient-to-r from-brand-navy via-slate-900 to-blue-900 text-white rounded-2xl p-3 shadow-2xl border border-amber-400/40 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center text-xs font-black shadow-sm">
+        <i class="fa-solid fa-cart-shopping"></i>
+      </div>
+      <div>
+        <div class="font-extrabold text-xs text-white">
+          <span class="mobile-cart-item-count">1 item</span> • <span class="mobile-cart-total-amount text-amber-300">₹0</span>
+        </div>
+        <div class="text-[10px] text-emerald-400 font-medium">⚡ ~10 min delivery in Dehri</div>
+      </div>
+    </div>
+
+    <a 
+      href="{% url 'shop:cart' %}" 
+      class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black shadow-md flex items-center gap-1.5 active:scale-95"
+    >
+      <span>View Cart</span>
+      <i class="fa-solid fa-arrow-right text-[10px]"></i>
+    </a>
+  </div>
+</div>
+
+<!-- Bottom Navigation Bar -->
+<div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-lg border-t border-slate-200/90 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] px-2 py-2">
+  <div class="grid grid-cols-5 items-center justify-around text-center">
+    
+    <!-- Home Tab -->
+    <a href="{% url 'shop:home' %}" class="flex flex-col items-center gap-1 py-1 {% if active_page == 'home' %}text-blue-600 font-bold{% else %}text-slate-500 hover:text-slate-900 font-medium{% endif %} transition-colors">
+      <div class="relative">
+        <i class="fa-solid fa-house text-lg"></i>
+        {% if active_page == 'home' %}
+        <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-blue-600 rounded-full"></span>
+        {% endif %}
+      </div>
+      <span class="text-[10px]">Home</span>
+    </a>
+
+    <!-- Shop / Categories Tab -->
+    <a href="{% url 'shop:shop' %}" class="flex flex-col items-center gap-1 py-1 {% if active_page == 'shop' %}text-blue-600 font-bold{% else %}text-slate-500 hover:text-slate-900 font-medium{% endif %} transition-colors">
+      <div class="relative">
+        <i class="fa-solid fa-layer-group text-lg"></i>
+        {% if active_page == 'shop' %}
+        <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-blue-600 rounded-full"></span>
+        {% endif %}
+      </div>
+      <span class="text-[10px]">Shop</span>
+    </a>
+
+    <!-- Mobile Repairing Tab (Highlighted with Gold Accent) -->
+    <a href="{% url 'shop:repairing' %}" class="flex flex-col items-center gap-1 py-1 {% if active_page == 'repairing' %}text-amber-600 font-bold{% else %}text-slate-500 hover:text-amber-600 font-medium{% endif %} transition-colors">
+      <div class="relative">
+        <div class="w-7 h-7 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center -mt-2 shadow-md border-2 border-white">
+          <i class="fa-solid fa-screwdriver-wrench text-xs"></i>
+        </div>
+      </div>
+      <span class="text-[10px] font-bold text-amber-700">Repair</span>
+    </a>
+
+    <!-- Orders Tab -->
+    <a href="{% url 'shop:orders' %}" class="flex flex-col items-center gap-1 py-1 {% if active_page == 'orders' %}text-blue-600 font-bold{% else %}text-slate-500 hover:text-slate-900 font-medium{% endif %} transition-colors">
+      <div class="relative">
+        <i class="fa-solid fa-receipt text-lg"></i>
+        {% if active_page == 'orders' %}
+        <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-blue-600 rounded-full"></span>
+        {% endif %}
+      </div>
+      <span class="text-[10px]">Orders</span>
+    </a>
+
+    <!-- Cart Tab -->
+    <button onclick="openCartDrawer()" type="button" class="flex flex-col items-center gap-1 py-1 text-slate-500 hover:text-blue-600 font-medium transition-colors relative">
+      <div class="relative">
+        <i class="fa-solid fa-cart-shopping text-lg text-blue-600"></i>
+        <span class="cart-badge-count hidden absolute -top-2 -right-3 bg-amber-500 text-slate-950 font-black text-[9px] w-4 h-4 rounded-full flex items-center justify-center border-2 border-white">
+          0
+        </span>
+      </div>
+      <span class="text-[10px] font-bold text-blue-700">Cart</span>
+    </button>
+
+  </div>
+</div>

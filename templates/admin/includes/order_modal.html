@@ -1,0 +1,167 @@
+<!-- Interactive Order Details & Verification Modal -->
+<div id="admin-order-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+  <div onclick="AdminController.closeOrderModal()" class="fixed inset-0"></div>
+
+  <div class="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl p-6 sm:p-8 z-10 space-y-6 max-h-[90vh] overflow-y-auto border border-slate-200 animate-in zoom-in-95 duration-200">
+    
+    <!-- Modal Header -->
+    <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-md">
+          <i class="fa-solid fa-receipt"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 id="modal-order-id" class="font-heading font-black text-slate-900 text-xl">#SM1024</h3>
+            <span id="modal-payment-status" class="text-xs font-black uppercase text-amber-800 bg-amber-100 px-3 py-1 rounded-full border border-amber-300">
+              ● PAYMENT PENDING
+            </span>
+          </div>
+          <p id="modal-order-time" class="text-xs text-slate-500 font-medium">10 mins ago</p>
+        </div>
+      </div>
+
+      <button 
+        type="button" 
+        onclick="AdminController.closeOrderModal()" 
+        class="w-9 h-9 rounded-full bg-slate-100 text-slate-500 hover:text-slate-900 hover:bg-slate-200 flex items-center justify-center transition-colors"
+      >
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+    </div>
+
+    <!-- 2 Columns: Customer & Delivery Info -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+      
+      <!-- Customer Box -->
+      <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+        <div class="text-[10px] font-extrabold uppercase text-slate-400 tracking-wider">Customer Details</div>
+        <div class="font-heading font-bold text-slate-900 text-sm" id="modal-cust-name">Rahul Kumar</div>
+        
+        <div class="flex items-center gap-2 text-slate-600 font-medium">
+          <i class="fa-solid fa-phone text-blue-600"></i>
+          <span id="modal-cust-phone">9835512345</span>
+        </div>
+
+        <div class="flex items-center gap-2 pt-1">
+          <a id="modal-cust-phone-link" href="tel:9835512345" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-[10px] flex items-center gap-1 border border-blue-200">
+            <i class="fa-solid fa-phone"></i> Call
+          </a>
+          <a id="modal-cust-wa-link" href="https://wa.me/919835512345" target="_blank" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-[10px] flex items-center gap-1 border border-emerald-200">
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <!-- Delivery Info Box -->
+      <div class="p-4 rounded-2xl bg-blue-50/60 border border-blue-200 space-y-1.5">
+        <div class="flex items-center justify-between">
+          <div class="text-[10px] font-extrabold uppercase text-blue-800 tracking-wider">Delivery Target</div>
+          <span class="text-[10px] font-black text-amber-700 bg-amber-100 px-2 py-0.5 rounded">⚡ 10–15 Min</span>
+        </div>
+        <div class="font-bold text-slate-900 text-xs" id="modal-delivery-addr">Pali Road, Near Petrol Pump</div>
+        <div class="text-[11px] text-slate-600">Landmark: <span id="modal-delivery-landmark" class="font-semibold">Near Indian Oil</span></div>
+        <div class="text-[11px] text-blue-700 font-bold">Zone: <span id="modal-delivery-loc">Pali Road</span>, Dehri-on-Sone</div>
+      </div>
+
+    </div>
+
+    <!-- Ordered Items List -->
+    <div class="space-y-2">
+      <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+        Ordered Products
+      </div>
+      <div id="modal-order-items" class="space-y-2 max-h-40 overflow-y-auto no-scrollbar">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+
+    <!-- Bill Summary -->
+    <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 text-xs space-y-1.5">
+      <div class="flex justify-between text-slate-600">
+        <span>Items Subtotal:</span>
+        <span id="modal-subtotal" class="font-bold text-slate-900">₹520</span>
+      </div>
+      <div class="flex justify-between text-slate-600">
+        <span>Delivery Fee (Local):</span>
+        <span id="modal-delivery-fee" class="font-bold text-emerald-600">FREE</span>
+      </div>
+      <div class="flex justify-between text-sm font-black text-slate-950 pt-1.5 border-t border-slate-200">
+        <span>Total Payable Amount:</span>
+        <span id="modal-total" class="text-blue-700 text-base">₹520</span>
+      </div>
+    </div>
+
+    <!-- =========================================================================
+         PAYMENT VERIFICATION CONTROLS (Section 4)
+         ========================================================================= -->
+    <div class="p-4 bg-gradient-to-r from-slate-900 to-brand-navy rounded-2xl text-white space-y-3">
+      <div class="flex items-center justify-between">
+        <div class="text-xs font-bold text-amber-300 uppercase tracking-wider flex items-center gap-2">
+          <i class="fa-solid fa-shield-check"></i>
+          <span>Direct Shop UPI Verification</span>
+        </div>
+        <span class="text-[10px] text-slate-400">9835557572@upi</span>
+      </div>
+
+      <p class="text-[11px] text-slate-300 leading-snug font-medium">
+        Verify customer's UPI payment receipt from shop phone before confirming dispatch.
+      </p>
+
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button 
+          type="button" 
+          onclick="AdminController.confirmPayment()" 
+          class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-md transition-all flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer"
+        >
+          <i class="fa-solid fa-circle-check"></i>
+          <span>✓ CONFIRM PAYMENT</span>
+        </button>
+
+        <button 
+          type="button" 
+          onclick="AdminController.rejectPayment()" 
+          class="py-2.5 px-3 rounded-xl bg-rose-600/80 hover:bg-rose-700 text-white font-bold text-xs transition-all flex items-center justify-center gap-1.5 active:scale-95 cursor-pointer"
+        >
+          <i class="fa-solid fa-circle-xmark"></i>
+          <span>✕ REJECT PAYMENT</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================================================================
+         ORDER STATUS MANAGEMENT (Section 5)
+         ========================================================================= -->
+    <div class="space-y-2 pt-1">
+      <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider">
+        Change Order Status:
+      </label>
+
+      <div class="flex flex-col sm:flex-row items-center gap-2">
+        <select 
+          id="modal-order-status-select" 
+          onchange="AdminController.updateOrderStatus(this.value)"
+          class="w-full sm:flex-1 p-3 bg-slate-100 border border-slate-200 rounded-xl text-xs font-extrabold text-slate-900 focus:bg-white focus:border-blue-600 outline-none"
+        >
+          <option value="New Order">New Order</option>
+          <option value="Payment Pending">Payment Pending</option>
+          <option value="Payment Verified">Payment Verified</option>
+          <option value="Confirmed">Confirmed</option>
+          <option value="Preparing">Preparing (Packing at Shop)</option>
+          <option value="Out for Delivery">Out for Delivery (Local Partner)</option>
+          <option value="Delivered">Delivered</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+
+        <button 
+          type="button" 
+          onclick="AdminController.closeOrderModal()" 
+          class="w-full sm:w-auto px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-black text-xs rounded-xl shadow-md transition-all"
+        >
+          Done
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>

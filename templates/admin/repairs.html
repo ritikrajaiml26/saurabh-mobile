@@ -1,0 +1,120 @@
+{% extends 'admin/base_admin.html' %}
+{% load static %}
+
+{% block content %}
+<div class="space-y-6">
+
+  <!-- Header -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
+    <div>
+      <h1 class="font-heading font-black text-2xl sm:text-3xl text-slate-900 tracking-tight">
+        Repair Service Inquiries & Requests
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
+        Manage phone display, UV glass, battery, and lamination customer bookings in Dehri
+      </p>
+    </div>
+
+    <!-- Stats -->
+    <div class="flex items-center gap-2">
+      <span class="px-3.5 py-1.5 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold border border-rose-200">
+        1 New Booking
+      </span>
+      <span class="px-3.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">
+        4 Completed Today
+      </span>
+    </div>
+  </div>
+
+  <!-- Repair Requests Table -->
+  <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+    <div class="overflow-x-auto no-scrollbar">
+      <table class="w-full text-left text-xs">
+        <thead>
+          <tr class="bg-slate-50 border-b border-slate-200 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+            <th class="py-3.5 px-4">Request ID & Date</th>
+            <th class="py-3.5 px-4">Customer Name & Phone</th>
+            <th class="py-3.5 px-4">Phone / Device Model</th>
+            <th class="py-3.5 px-4">Problem / Service Required</th>
+            <th class="py-3.5 px-4">Preferred Time</th>
+            <th class="py-3.5 px-4">Status</th>
+            <th class="py-3.5 px-4 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
+          {% for r in repairs %}
+          <tr class="hover:bg-slate-50 transition-colors">
+            <!-- Request ID & Date -->
+            <td class="py-4 px-4 font-heading font-black text-slate-900 text-sm">
+              #{{ r.id }}
+              <div class="text-[10px] text-slate-400 font-normal mt-0.5">{{ r.date }}</div>
+            </td>
+
+            <!-- Customer -->
+            <td class="py-4 px-4">
+              <div class="font-bold text-slate-900">{{ r.customer_name }}</div>
+              <div class="text-[11px] text-slate-500 font-semibold">📞 {{ r.phone }}</div>
+            </td>
+
+            <!-- Device -->
+            <td class="py-4 px-4">
+              <span class="font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg">
+                📱 {{ r.device }}
+              </span>
+            </td>
+
+            <!-- Problem -->
+            <td class="py-4 px-4 max-w-xs">
+              <div class="font-bold text-slate-900">{{ r.problem }}</div>
+              {% if r.notes %}
+              <div class="text-[10px] text-slate-400 mt-0.5">Note: {{ r.notes }}</div>
+              {% endif %}
+            </td>
+
+            <!-- Preferred Time -->
+            <td class="py-4 px-4 font-semibold text-slate-700">
+              ⏱️ {{ r.preferred_time }}
+            </td>
+
+            <!-- Status Dropdown -->
+            <td class="py-4 px-4">
+              <select 
+                onchange="AdminController.updateRepairStatus('{{ r.id }}', this.value)"
+                class="p-1.5 bg-slate-100 border border-slate-200 rounded-lg text-xs font-bold text-slate-900 outline-none cursor-pointer"
+              >
+                <option value="New" {% if r.status == 'New' %}selected{% endif %}>New</option>
+                <option value="Contacted" {% if r.status == 'Contacted' %}selected{% endif %}>Contacted</option>
+                <option value="In Progress" {% if r.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                <option value="Completed" {% if r.status == 'Completed' %}selected{% endif %}>Completed</option>
+                <option value="Cancelled" {% if r.status == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+              </select>
+            </td>
+
+            <!-- Actions -->
+            <td class="py-4 px-4 text-right">
+              <div class="flex items-center justify-end gap-2">
+                <a 
+                  href="tel:{{ r.phone }}" 
+                  class="px-2.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-xs flex items-center gap-1 border border-blue-200"
+                >
+                  <i class="fa-solid fa-phone"></i> Call
+                </a>
+                <a 
+                  href="https://wa.me/91{{ r.phone }}?text=Hello%20{{ r.customer_name }}%2C%20regarding%20your%20{{ r.device }}%20repair%20request%20at%20Sourabh%20Mobile%20Shop." 
+                  target="_blank" 
+                  rel="noopener"
+                  class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center gap-1 border border-emerald-200"
+                >
+                  <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

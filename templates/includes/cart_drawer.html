@@ -1,0 +1,123 @@
+{% load static %}
+<!-- Slide-Over Cart Drawer -->
+<div id="cart-drawer" class="hidden fixed inset-0 z-50 overflow-hidden">
+  <!-- Backdrop -->
+  <div 
+    id="cart-drawer-overlay" 
+    onclick="closeCartDrawer()" 
+    class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm opacity-0 transition-opacity duration-300 ease-in-out"
+  ></div>
+
+  <div class="fixed inset-y-0 right-0 max-w-full flex pl-10">
+    <div 
+      id="cart-drawer-panel" 
+      class="w-screen max-w-md bg-slate-50 shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300 ease-in-out"
+    >
+      
+      <!-- Drawer Header -->
+      <div class="p-4 sm:p-5 bg-white border-b border-slate-200/80 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-md">
+            <i class="fa-solid fa-cart-shopping text-base"></i>
+          </div>
+          <div>
+            <h3 class="font-heading font-black text-slate-900 text-lg">My Cart</h3>
+            <p class="text-xs text-slate-500 font-medium flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 live-dot"></span>
+              ⚡ Delivered in ~10 mins in Dehri
+            </p>
+          </div>
+        </div>
+
+        <button 
+          onclick="closeCartDrawer()" 
+          class="w-9 h-9 rounded-full bg-slate-100 text-slate-500 hover:text-slate-900 hover:bg-slate-200 flex items-center justify-center transition-colors"
+        >
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+
+      <!-- Free Delivery Progress Bar -->
+      <div class="bg-blue-50/70 p-3.5 border-b border-blue-100">
+        <div id="drawer-free-delivery-text" class="text-xs text-slate-700 font-medium mb-1.5 flex items-center justify-between">
+          <span>Add ₹199 for <strong class="text-blue-700">FREE Delivery</strong></span>
+          <span class="text-[10px] font-bold text-blue-600 uppercase">⚡ 10 Min</span>
+        </div>
+        <div class="w-full h-2 bg-blue-200/80 rounded-full overflow-hidden">
+          <div id="drawer-free-delivery-bar" class="h-full bg-gradient-to-r from-blue-600 to-emerald-500 transition-all duration-500 rounded-full" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Cart Items List Container -->
+      <div id="cart-drawer-items" class="flex-1 overflow-y-auto p-4 space-y-3">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+
+      <!-- Empty Cart State -->
+      <div id="cart-drawer-empty" class="hidden flex-1 flex flex-col items-center justify-center p-8 text-center">
+        <div class="w-20 h-20 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-3xl mb-4 shadow-inner">
+          <i class="fa-solid fa-bag-shopping"></i>
+        </div>
+        <h4 class="font-heading font-bold text-slate-900 text-lg mb-1">Your cart is empty</h4>
+        <p class="text-xs text-slate-500 max-w-xs mb-6 font-medium">
+          Add fast chargers, tempered glass, cables or neckbands to receive them at your doorstep in 10 minutes.
+        </p>
+        <a 
+          href="{% url 'shop:shop' %}" 
+          onclick="closeCartDrawer()" 
+          class="px-6 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md hover:shadow-lg transition-all"
+        >
+          Explore Mobile Accessories
+        </a>
+      </div>
+
+      <!-- Drawer Footer & Bill Summary -->
+      <div id="cart-drawer-footer" class="p-4 sm:p-5 bg-white border-t border-slate-200 shadow-lg space-y-3">
+        
+        <!-- Savings Alert -->
+        <div class="hidden bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold px-3 py-2 rounded-xl text-center">
+          <i class="fa-solid fa-tag text-emerald-600 mr-1.5"></i>
+          <span id="drawer-savings">You saved ₹0 on this order!</span>
+        </div>
+
+        <!-- Bill Details -->
+        <div class="space-y-1.5 text-xs text-slate-600">
+          <div class="flex justify-between">
+            <span>Item Total</span>
+            <span id="drawer-subtotal" class="font-bold text-slate-900">₹0</span>
+          </div>
+          <div class="flex justify-between">
+            <span>Delivery Partner Fee (10 min)</span>
+            <span id="drawer-delivery" class="font-semibold text-emerald-600">FREE</span>
+          </div>
+          <div class="flex justify-between text-sm font-black text-slate-900 pt-2 border-t border-slate-100">
+            <span>To Pay</span>
+            <span id="drawer-total" class="text-base text-blue-700">₹0</span>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <a 
+            href="{% url 'shop:cart' %}" 
+            onclick="closeCartDrawer()" 
+            class="py-3 px-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold text-center transition-colors flex items-center justify-center gap-1"
+          >
+            <i class="fa-solid fa-list-check"></i>
+            <span>View Full Cart</span>
+          </a>
+          <a 
+            href="{% url 'shop:checkout' %}" 
+            onclick="closeCartDrawer()" 
+            class="py-3 px-3 rounded-2xl bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white text-xs font-extrabold shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-1.5 active:scale-95"
+          >
+            <span>PROCEED TO CHECKOUT</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>

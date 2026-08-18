@@ -1,0 +1,99 @@
+{% extends 'admin/base_admin.html' %}
+{% load static %}
+
+{% block content %}
+<div class="space-y-6">
+
+  <!-- Header -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
+    <div>
+      <h1 class="font-heading font-black text-2xl sm:text-3xl text-slate-900 tracking-tight">
+        Customer Directory
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
+        Repeat local customers from Dehri Bazar, Pali Road, Station Road & Dalmianagar
+      </p>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="flex items-center gap-2">
+      <span class="px-3.5 py-1.5 rounded-xl bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200">
+        {{ customers|length }} Active Customers
+      </span>
+    </div>
+  </div>
+
+  <!-- Customers Table -->
+  <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+    <div class="overflow-x-auto no-scrollbar">
+      <table class="w-full text-left text-xs">
+        <thead>
+          <tr class="bg-slate-50 border-b border-slate-200 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+            <th class="py-3.5 px-4">Customer Name</th>
+            <th class="py-3.5 px-4">Phone Number</th>
+            <th class="py-3.5 px-4">Primary Locality</th>
+            <th class="py-3.5 px-4">Total Orders</th>
+            <th class="py-3.5 px-4">Total Spent</th>
+            <th class="py-3.5 px-4">Last Order</th>
+            <th class="py-3.5 px-4">Status</th>
+            <th class="py-3.5 px-4 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
+          {% for c in customers %}
+          <tr class="hover:bg-slate-50 transition-colors">
+            <!-- Name -->
+            <td class="py-4 px-4 font-heading font-bold text-slate-900 text-sm">
+              {{ c.name }}
+            </td>
+
+            <!-- Phone -->
+            <td class="py-4 px-4 font-semibold text-slate-700">
+              📞 {{ c.phone }}
+            </td>
+
+            <!-- Locality -->
+            <td class="py-4 px-4">
+              <span class="text-blue-700 font-bold">📍 {{ c.location }}</span>
+            </td>
+
+            <!-- Total Orders -->
+            <td class="py-4 px-4 font-bold text-slate-900">
+              {{ c.total_orders }} Orders
+            </td>
+
+            <!-- Total Spent -->
+            <td class="py-4 px-4 font-heading font-black text-slate-950 text-sm">
+              {{ c.total_spent }}
+            </td>
+
+            <!-- Last Order -->
+            <td class="py-4 px-4 text-slate-500">
+              {{ c.last_order }}
+            </td>
+
+            <!-- Status -->
+            <td class="py-4 px-4">
+              <span class="text-[10px] font-bold px-2.5 py-1 rounded-full {% if c.status == 'VIP' %}bg-amber-100 text-amber-800 border border-amber-300{% elif c.status == 'Active' %}bg-emerald-100 text-emerald-800 border border-emerald-200{% else %}bg-blue-100 text-blue-800 border border-blue-200{% endif %}">
+                {{ c.status }}
+              </span>
+            </td>
+
+            <!-- Action -->
+            <td class="py-4 px-4 text-right">
+              <a 
+                href="tel:{{ c.phone }}" 
+                class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 font-bold text-xs transition-colors inline-flex items-center gap-1"
+              >
+                <i class="fa-solid fa-phone text-[10px]"></i> Call
+              </a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

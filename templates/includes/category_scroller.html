@@ -1,0 +1,71 @@
+{% load static %}
+<div class="w-full">
+  <!-- Section Title & Arrows -->
+  <div class="flex items-center justify-between mb-4">
+    <div>
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+        <h2 class="font-heading font-black text-slate-900 text-lg sm:text-2xl tracking-tight">
+          Shop by Category
+        </h2>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-500 font-medium">
+        Explore 14+ categories with instant local delivery in Dehri
+      </p>
+    </div>
+
+    <!-- Desktop Nav Buttons -->
+    <div class="hidden sm:flex items-center gap-2">
+      <button 
+        id="scroll-cat-left" 
+        class="w-9 h-9 rounded-xl bg-white border border-slate-200 hover:bg-blue-50 hover:border-blue-300 text-slate-700 hover:text-blue-600 flex items-center justify-center transition-colors shadow-sm"
+        aria-label="Scroll Categories Left"
+      >
+        <i class="fa-solid fa-chevron-left text-xs"></i>
+      </button>
+      <button 
+        id="scroll-cat-right" 
+        class="w-9 h-9 rounded-xl bg-white border border-slate-200 hover:bg-blue-50 hover:border-blue-300 text-slate-700 hover:text-blue-600 flex items-center justify-center transition-colors shadow-sm"
+        aria-label="Scroll Categories Right"
+      >
+        <i class="fa-solid fa-chevron-right text-xs"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Horizontal Scroll Container -->
+  <div 
+    id="category-scroll-container" 
+    class="flex items-stretch gap-3 sm:gap-4 overflow-x-auto no-scrollbar pb-3 pt-1 px-1 -mx-1"
+  >
+    {% for cat in global_categories %}
+    <a 
+      href="{% url 'shop:category_detail' cat.slug %}" 
+      class="group flex-shrink-0 w-28 sm:w-36 bg-white rounded-2xl p-3 sm:p-4 border border-slate-200/90 shadow-sm hover:shadow-lg hover:border-blue-300 transition-all text-center flex flex-col items-center justify-between relative overflow-hidden"
+    >
+      <!-- Subtle top decorative bar -->
+      <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r {{ cat.color }} opacity-0 group-hover:opacity-100 transition-opacity"></div>
+
+      <!-- Category Icon Bubble -->
+      <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl {{ cat.bg_color }} flex items-center justify-center text-xl sm:text-2xl mb-2.5 group-hover:scale-110 transition-transform duration-300 shadow-sm">
+        <i class="fa-solid {{ cat.icon }}"></i>
+      </div>
+
+      <!-- Category Name & Tagline -->
+      <div class="w-full">
+        <h3 class="font-bold text-xs sm:text-sm text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-1 leading-snug">
+          {{ cat.name }}
+        </h3>
+        <p class="text-[10px] text-slate-400 font-medium truncate mt-0.5">
+          {{ cat.count }}
+        </p>
+      </div>
+
+      <!-- Quick Delivery Pill -->
+      <span class="mt-2 text-[9px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">
+        ⚡ 10 min
+      </span>
+    </a>
+    {% endfor %}
+  </div>
+</div>

@@ -1,0 +1,152 @@
+{% extends 'admin/base_admin.html' %}
+{% load static %}
+
+{% block content %}
+<div class="space-y-6">
+
+  <!-- Header -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
+    <div>
+      <h1 class="font-heading font-black text-2xl sm:text-3xl text-slate-900 tracking-tight">
+        Manage Customer Orders
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
+        ⚡ 10–15 Min Doorstep Local Orders from Dehri Bazar, Pali Road & Dalmianagar
+      </p>
+    </div>
+
+    <!-- Quick Stats Pill -->
+    <div class="flex items-center gap-2">
+      <span class="px-3.5 py-1.5 rounded-xl bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200">
+        3 Pending Verification
+      </span>
+      <span class="px-3.5 py-1.5 rounded-xl bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200">
+        18 Total Today
+      </span>
+    </div>
+  </div>
+
+  <!-- Orders Filter Bar & Search -->
+  <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3">
+    
+    <!-- Filter Tabs -->
+    <div class="w-full sm:w-auto flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+      <button class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 text-white shadow-sm whitespace-nowrap">
+        All Orders (18)
+      </button>
+      <button class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-800 hover:bg-amber-100 whitespace-nowrap border border-amber-200">
+        Payment Pending (3)
+      </button>
+      <button class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-purple-50 text-purple-700 hover:bg-purple-100 whitespace-nowrap border border-purple-200">
+        Preparing (5)
+      </button>
+      <button class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-blue-50 text-blue-700 hover:bg-blue-100 whitespace-nowrap border border-blue-200">
+        Out for Delivery (4)
+      </button>
+      <button class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 whitespace-nowrap border border-emerald-200">
+        Delivered (12)
+      </button>
+    </div>
+
+    <!-- Search Input -->
+    <div class="w-full sm:w-72 relative">
+      <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+      <input 
+        type="text" 
+        placeholder="Search by ID, name or phone..." 
+        class="w-full pl-8 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-800 outline-none focus:bg-white focus:border-blue-600"
+      />
+    </div>
+
+  </div>
+
+  <!-- Orders Full Table -->
+  <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+    <div class="overflow-x-auto no-scrollbar">
+      <table class="w-full text-left text-xs">
+        <thead>
+          <tr class="bg-slate-50 border-b border-slate-200 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+            <th class="py-3.5 px-4">Order ID & Time</th>
+            <th class="py-3.5 px-4">Customer Details</th>
+            <th class="py-3.5 px-4">Delivery Destination</th>
+            <th class="py-3.5 px-4">Items Count</th>
+            <th class="py-3.5 px-4">Total Amount</th>
+            <th class="py-3.5 px-4">Payment Status</th>
+            <th class="py-3.5 px-4">Order Status</th>
+            <th class="py-3.5 px-4 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
+          {% for order in orders %}
+          <tr class="hover:bg-slate-50 transition-colors">
+            <!-- Order ID -->
+            <td class="py-4 px-4 font-heading font-black text-slate-900 text-sm">
+              #{{ order.id }}
+              <div class="text-[10px] text-slate-400 font-normal mt-0.5">{{ order.time }}</div>
+            </td>
+
+            <!-- Customer -->
+            <td class="py-4 px-4">
+              <div class="font-bold text-slate-900">{{ order.customer_name }}</div>
+              <div class="text-[11px] text-slate-500 font-semibold">📞 {{ order.phone }}</div>
+            </td>
+
+            <!-- Address -->
+            <td class="py-4 px-4">
+              <div class="font-semibold text-slate-800">{{ order.address }}</div>
+              <div class="text-[10px] text-blue-600 font-bold">📍 {{ order.location }}, Dehri</div>
+            </td>
+
+            <!-- Items -->
+            <td class="py-4 px-4">
+              <span class="font-bold text-slate-900">{{ order.items_count }}</span> Items
+            </td>
+
+            <!-- Amount -->
+            <td class="py-4 px-4 font-heading font-black text-slate-900 text-base">
+              ₹{{ order.amount }}
+            </td>
+
+            <!-- Payment Status -->
+            <td class="py-4 px-4" id="row-payment-{{ order.id }}">
+              {% if order.payment_status == 'Payment Verified' %}
+              <span class="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+                <i class="fa-solid fa-check"></i> Verified
+              </span>
+              {% else %}
+              <span class="inline-flex items-center gap-1 text-[10px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full animate-pulse">
+                <i class="fa-solid fa-hourglass-half"></i> Pending
+              </span>
+              {% endif %}
+            </td>
+
+            <!-- Order Status -->
+            <td class="py-4 px-4">
+              <span id="row-status-{{ order.id }}" class="text-xs font-extrabold px-2.5 py-1 rounded-xl {% if order.order_status == 'New Order' %}bg-blue-50 text-blue-700 border border-blue-200{% elif order.order_status == 'Preparing' %}bg-purple-50 text-purple-700 border border-purple-200{% elif order.order_status == 'Out for Delivery' %}bg-amber-50 text-amber-700 border border-amber-200{% else %}bg-emerald-50 text-emerald-700 border border-emerald-200{% endif %}">
+                {{ order.order_status }}
+              </span>
+            </td>
+
+            <!-- Action -->
+            <td class="py-4 px-4 text-right">
+              <button 
+                type="button" 
+                onclick='AdminController.viewOrder({{ order|escapejs }})' 
+                class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs shadow-sm transition-all"
+              >
+                VIEW ORDER
+              </button>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- Interactive Order Modal -->
+{% include 'admin/includes/order_modal.html' %}
+
+{% endblock %}

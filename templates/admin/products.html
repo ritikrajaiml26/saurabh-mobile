@@ -1,0 +1,239 @@
+{% extends 'admin/base_admin.html' %}
+{% load static %}
+
+{% block content %}
+<div class="space-y-6">
+
+  <!-- Header -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
+    <div>
+      <h1 class="font-heading font-black text-2xl sm:text-3xl text-slate-900 tracking-tight">
+        Product & Inventory Management
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
+        Manage catalog, prices, and stock for 10-minute local delivery in Dehri
+      </p>
+    </div>
+
+    <!-- Add Product Button -->
+    <button 
+      type="button" 
+      onclick="AdminController.openAddProductModal()"
+      class="px-5 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs sm:text-sm shadow-md transition-all flex items-center gap-2 self-start sm:self-auto active:scale-95"
+    >
+      <i class="fa-solid fa-plus text-xs"></i>
+      <span>ADD PRODUCT</span>
+    </button>
+  </div>
+
+  <!-- Products List Table -->
+  <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+    <div class="overflow-x-auto no-scrollbar">
+      <table class="w-full text-left text-xs">
+        <thead>
+          <tr class="bg-slate-50 border-b border-slate-200 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+            <th class="py-3.5 px-4">Image</th>
+            <th class="py-3.5 px-4">Product Name & Brand</th>
+            <th class="py-3.5 px-4">Category</th>
+            <th class="py-3.5 px-4">Price</th>
+            <th class="py-3.5 px-4">Stock</th>
+            <th class="py-3.5 px-4">Availability</th>
+            <th class="py-3.5 px-4 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
+          {% for p in products %}
+          <tr class="hover:bg-slate-50 transition-colors">
+            <!-- Image -->
+            <td class="py-3.5 px-4">
+              <img src="{{ p.image }}" alt="{{ p.name }}" class="w-12 h-12 rounded-xl object-contain bg-white border border-slate-200 p-1" />
+            </td>
+
+            <!-- Product Name & Brand -->
+            <td class="py-3.5 px-4 max-w-xs">
+              <div class="font-bold text-slate-900 leading-snug">{{ p.name }}</div>
+              <div class="text-[10px] font-bold text-blue-600 uppercase mt-0.5">{{ p.brand|default:"Sourabh Pro" }}</div>
+            </td>
+
+            <!-- Category -->
+            <td class="py-3.5 px-4">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 font-bold text-slate-700 text-[11px]">
+                {{ p.category_name }}
+              </span>
+            </td>
+
+            <!-- Price -->
+            <td class="py-3.5 px-4 font-heading font-black text-slate-950 text-base">
+              ₹{{ p.price }}
+              {% if p.original_price %}
+              <div class="text-[10px] text-slate-400 line-through font-normal">₹{{ p.original_price }}</div>
+              {% endif %}
+            </td>
+
+            <!-- Stock -->
+            <td class="py-3.5 px-4 font-bold">
+              <span class="{% if p.stock_count < 25 %}text-amber-600{% else %}text-slate-800{% endif %}">
+                {{ p.stock_count|default:"50" }} Units
+              </span>
+            </td>
+
+            <!-- Availability -->
+            <td class="py-3.5 px-4">
+              {% if p.in_stock %}
+              <span class="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> In Stock
+              </span>
+              {% else %}
+              <span class="inline-flex items-center gap-1 text-[10px] font-bold text-rose-800 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-full">
+                Out of Stock
+              </span>
+              {% endif %}
+            </td>
+
+            <!-- Actions -->
+            <td class="py-3.5 px-4 text-right">
+              <div class="flex items-center justify-end gap-2">
+                <button 
+                  type="button" 
+                  onclick='AdminController.openEditProductModal({{ p|escapejs }})'
+                  class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-700 font-bold text-xs transition-colors"
+                >
+                  <i class="fa-solid fa-pen-to-square mr-1"></i> Edit
+                </button>
+                <button 
+                  type="button" 
+                  onclick="AdminController.deleteProduct('{{ p.name|escapejs }}')"
+                  class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-400 hover:text-rose-600 font-bold text-xs transition-colors"
+                >
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- =========================================================================
+     ADD / EDIT PRODUCT MODAL (Section 8)
+     ========================================================================= -->
+<div id="admin-product-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+  <div onclick="AdminController.closeProductModal()" class="fixed inset-0"></div>
+
+  <div class="relative w-full max-w-xl bg-white rounded-3xl shadow-2xl p-6 sm:p-8 z-10 space-y-5 max-h-[90vh] overflow-y-auto border border-slate-200 animate-in zoom-in-95 duration-200">
+    
+    <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+      <h3 id="product-modal-title" class="font-heading font-black text-slate-900 text-xl">
+        Add New Product
+      </h3>
+      <button 
+        type="button" 
+        onclick="AdminController.closeProductModal()" 
+        class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center"
+      >
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+    </div>
+
+    <!-- Product Form -->
+    <form id="product-modal-form" onsubmit="AdminController.saveProduct(event)" class="space-y-4 text-xs">
+      
+      <!-- Product Name -->
+      <div>
+        <label class="block font-bold text-slate-700 uppercase tracking-wider mb-1">Product Name *</label>
+        <input id="prod-name" type="text" placeholder="e.g. 65W SuperVOOC Fast Charger" required class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-semibold text-slate-900 focus:bg-white focus:border-blue-600 outline-none" />
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Category -->
+        <div>
+          <label class="block font-bold text-slate-700 uppercase tracking-wider mb-1">Category *</label>
+          <select id="prod-category" required class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-semibold text-slate-900 focus:bg-white focus:border-blue-600 outline-none">
+            {% for c in categories %}
+            <option value="{{ c.slug }}">{{ c.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <!-- Brand -->
+        <div>
+          <label class="block font-bold text-slate-700 uppercase tracking-wider mb-1">Brand</label>
+          <select id="prod-brand" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-semibold text-slate-900 focus:bg-white focus:border-blue-600 outline-none">
+            {% for b in brands %}
+            <option value="{{ b }}">{{ b }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <!-- Price -->
+        <div>
+          <label class="block font-bold text-slate-700 uppercase tracking-wider mb-1">Selling Price (₹) *</label>
+          <input id="prod-price" type="number" placeholder="599" required class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-semibold text-slate-900 focus:bg-white focus:border-blue-600 outline-none" />
+        </div>
+
+        <!-- Original Price -->
+        <div>
+          <label class="block font-bold text-slate-700 uppercase tracking-wider mb-1">Original Price (₹)</label>
+          <input id="prod-orig-price" type="number" placeholder="1299" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-semibold text-slate-900 focus:bg-white focus:border-blue-600 outline-none" />
+        </div>
+
+        <!-- Stock -->
+        <div>
+          <label class="block font-bold text-slate-700 uppercase tracking-wider mb-1">Stock Count *</label>
+          <input id="prod-stock" type="number" placeholder="50" required class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-semibold text-slate-900 focus:bg-white focus:border-blue-600 outline-none" />
+        </div>
+
+        <!-- Availability -->
+        <div>
+          <label class="block font-bold text-slate-700 uppercase tracking-wider mb-1">Availability</label>
+          <select id="prod-avail" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-semibold text-slate-900 focus:bg-white focus:border-blue-600 outline-none">
+            <option value="1">In Stock</option>
+            <option value="0">Out of Stock</option>
+          </select>
+        </div>
+
+        <!-- Delivery Time -->
+        <div class="sm:col-span-2">
+          <label class="block font-bold text-slate-700 uppercase tracking-wider mb-1">Delivery Time Badge</label>
+          <input id="prod-delivery" type="text" value="⚡ 10 MINS" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-semibold text-slate-900 focus:bg-white focus:border-blue-600 outline-none" />
+        </div>
+
+        <!-- Product Image URL -->
+        <div class="sm:col-span-2">
+          <label class="block font-bold text-slate-700 uppercase tracking-wider mb-1">Product Image URL</label>
+          <input id="prod-image" type="url" placeholder="https://images.unsplash.com/..." class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-semibold text-slate-900 focus:bg-white focus:border-blue-600 outline-none" />
+        </div>
+
+        <!-- Description -->
+        <div class="sm:col-span-2">
+          <label class="block font-bold text-slate-700 uppercase tracking-wider mb-1">Product Description</label>
+          <textarea id="prod-desc" rows="3" placeholder="Enter product description and features..." class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-semibold text-slate-900 focus:bg-white focus:border-blue-600 outline-none"></textarea>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+        <button 
+          type="button" 
+          onclick="AdminController.closeProductModal()"
+          class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold hover:bg-slate-200"
+        >
+          Cancel
+        </button>
+        <button 
+          type="submit" 
+          class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold shadow-md transition-all"
+        >
+          SAVE PRODUCT
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

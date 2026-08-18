@@ -1,0 +1,549 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+  <!-- Breadcrumbs & Header -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
+    <div>
+      <div class="flex items-center gap-2 text-xs text-slate-500 mb-1">
+        <a href="{% url 'shop:home' %}" class="hover:text-blue-600 font-medium">Home</a>
+        <i class="fa-solid fa-chevron-right text-[9px]"></i>
+        <a href="{% url 'shop:cart' %}" class="hover:text-blue-600 font-medium">Cart</a>
+        <i class="fa-solid fa-chevron-right text-[9px]"></i>
+        <span class="text-slate-800 font-bold">Checkout & Payment</span>
+      </div>
+      <h1 class="font-heading font-black text-2xl sm:text-3xl text-slate-900 tracking-tight">
+        Complete Your Order
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">
+        ⚡ 10–15 Minute Fast Local Delivery in Dehri-on-Sone
+      </p>
+    </div>
+
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-black">
+      <span class="w-2 h-2 rounded-full bg-emerald-500 live-dot"></span>
+      <span>Direct Shop UPI Payment</span>
+    </div>
+  </div>
+
+  <!-- Main Multi-Section Grid -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    
+    <!-- Left Column: Delivery Details & Delivery Information (7 cols) -->
+    <div class="lg:col-span-7 space-y-6">
+      
+      <!-- =========================================================================
+           SECTION 1: DELIVERY DETAILS
+           ========================================================================= -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-sm space-y-5">
+        
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-sm">
+              1
+            </div>
+            <div>
+              <h2 class="font-heading font-black text-slate-900 text-base sm:text-lg">
+                Delivery Details
+              </h2>
+              <p class="text-xs text-slate-500 font-medium">
+                Where should we deliver your order in Dehri?
+              </p>
+            </div>
+          </div>
+
+          <!-- Current Location Pill -->
+          <div class="hidden sm:flex items-center gap-1.5 text-xs text-blue-700 bg-blue-50 px-3 py-1.5 rounded-xl font-bold border border-blue-200">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>📍 Dehri Bazar, Dehri-on-Sone, Bihar</span>
+          </div>
+        </div>
+
+        <!-- Use Current Location Button -->
+        <div>
+          <button 
+            id="checkout-gps-btn"
+            type="button" 
+            onclick="CheckoutController.useCurrentLocation()"
+            class="w-full flex items-center justify-center gap-2.5 py-3 px-4 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 hover:from-blue-100 hover:to-indigo-100 text-blue-700 font-extrabold text-xs sm:text-sm border border-blue-200 transition-all active:scale-[0.99] shadow-sm"
+          >
+            <i class="fa-solid fa-location-crosshairs text-blue-600 text-sm"></i>
+            <span>USE CURRENT LOCATION</span>
+          </button>
+        </div>
+
+        <!-- Form Inputs -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+              Full Name <span class="text-rose-500">*</span>
+            </label>
+            <input 
+              id="checkout-fullname" 
+              type="text" 
+              placeholder="e.g. Rahul Kumar" 
+              value="Ritik Raj"
+              required
+              class="w-full p-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-blue-600 focus:ring-4 focus:ring-blue-100 outline-none transition-all"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+              Mobile Number <span class="text-rose-500">*</span>
+            </label>
+            <input 
+              id="checkout-mobile" 
+              type="tel" 
+              placeholder="10-digit mobile number" 
+              value="9835557572"
+              required
+              class="w-full p-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-blue-600 focus:ring-4 focus:ring-blue-100 outline-none transition-all"
+            />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+              Complete Address <span class="text-rose-500">*</span>
+            </label>
+            <input 
+              id="checkout-fulladdress" 
+              type="text" 
+              placeholder="House/Shop No., Street Name, Area" 
+              value="Dehri Bazar, Near Main Market Chowk"
+              required
+              class="w-full p-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-blue-600 focus:ring-4 focus:ring-blue-100 outline-none transition-all"
+            />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+              Landmark in Dehri
+            </label>
+            <input 
+              id="checkout-landmark" 
+              type="text" 
+              placeholder="e.g. Near Mohan Cinema, Pali Road Chauraha, Station Road" 
+              value="Near Cinema Hall Road, Dehri-on-Sone"
+              class="w-full p-3 bg-slate-50 border border-slate-200 rounded-2xl text-xs sm:text-sm font-semibold text-slate-900 focus:bg-white focus:border-blue-600 focus:ring-4 focus:ring-blue-100 outline-none transition-all"
+            />
+          </div>
+        </div>
+
+      </div>
+
+      <!-- =========================================================================
+           SECTION 2: FAST LOCAL DELIVERY INFORMATION
+           ========================================================================= -->
+      <div class="bg-gradient-to-r from-blue-900 via-indigo-950 to-slate-900 rounded-3xl p-5 sm:p-6 text-white border border-blue-800 shadow-md space-y-3 relative overflow-hidden">
+        <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="flex items-center justify-between">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-black uppercase tracking-wider">
+            <i class="fa-solid fa-bolt-lightning text-slate-950"></i>
+            <span>⚡ FAST LOCAL DELIVERY</span>
+          </div>
+
+          <span class="text-xs font-bold text-amber-300 bg-white/10 px-2.5 py-1 rounded-xl border border-white/10">
+            ⏱️ 10–15 Minutes
+          </span>
+        </div>
+
+        <h3 class="font-heading font-black text-lg sm:text-xl text-white">
+          Prepared Locally at Sourabh Mobile Shop
+        </h3>
+
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed font-normal">
+          Your order will be prepared at <strong>Sourabh Mobile Shop (Dehri Bazar)</strong> and handed to the local delivery partner for fast doorstep delivery.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Right Column: Order Summary & Direct UPI QR Payment (5 cols) -->
+    <div class="lg:col-span-5 space-y-6">
+      
+      <!-- =========================================================================
+           SECTION 3: ORDER SUMMARY
+           ========================================================================= -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-md space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs">
+              2
+            </div>
+            <h3 class="font-heading font-black text-slate-900 text-base">
+              Order Summary
+            </h3>
+          </div>
+          
+          <a href="{% url 'shop:cart' %}" class="text-xs text-blue-600 hover:underline font-bold">
+            Edit Cart
+          </a>
+        </div>
+
+        <!-- Products Itemized List (Filled by app.js) -->
+        <div id="checkout-items-list" class="space-y-2.5 max-h-48 overflow-y-auto no-scrollbar pr-1">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Pricing Breakdown -->
+        <div class="space-y-2 pt-3 border-t border-slate-100 text-xs text-slate-600">
+          <div class="flex justify-between">
+            <span>Items Subtotal</span>
+            <span id="checkout-subtotal" class="font-bold text-slate-900">₹0</span>
+          </div>
+          <div class="flex justify-between">
+            <span>Delivery Partner Fee (10 min)</span>
+            <span id="checkout-delivery" class="font-bold text-emerald-600">FREE</span>
+          </div>
+          <div class="flex justify-between text-base font-black text-slate-950 pt-2.5 border-t border-slate-200">
+            <span>Total Payable Amount</span>
+            <span id="checkout-total" class="text-xl text-blue-700">₹0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================================================================
+           SECTION 4: DIRECT SHOP UPI / QR PAYMENT UI
+           ========================================================================= -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 border-2 border-blue-600 shadow-xl space-y-5 relative">
+        
+        <!-- Header -->
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-xs shadow-sm">
+              3
+            </div>
+            <div>
+              <h3 class="font-heading font-black text-slate-900 text-base">
+                Scan QR & Pay
+              </h3>
+              <p class="text-[11px] text-slate-500 font-medium">Direct payment to shop's personal UPI</p>
+            </div>
+          </div>
+
+          <span class="text-[10px] font-black text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
+            0% Gateway Fee
+          </span>
+        </div>
+
+        <!-- QR Code Placeholder Block -->
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 text-center space-y-3">
+          
+          <div class="relative inline-block p-3 bg-white rounded-2xl border-2 border-slate-900 shadow-md">
+            <!-- Simulated QR Code SVG Graphic -->
+            <svg class="w-40 h-40 mx-auto" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- QR Patterns -->
+              <rect width="100" height="100" fill="white"/>
+              <!-- Position markers -->
+              <rect x="5" y="5" width="26" height="26" rx="4" fill="#0A192F"/>
+              <rect x="9" y="9" width="18" height="18" rx="2" fill="white"/>
+              <rect x="13" y="13" width="10" height="10" rx="1" fill="#0066FF"/>
+
+              <rect x="69" y="5" width="26" height="26" rx="4" fill="#0A192F"/>
+              <rect x="73" y="9" width="18" height="18" rx="2" fill="white"/>
+              <rect x="77" y="13" width="10" height="10" rx="1" fill="#0066FF"/>
+
+              <rect x="5" y="69" width="26" height="26" rx="4" fill="#0A192F"/>
+              <rect x="9" y="73" width="18" height="18" rx="2" fill="white"/>
+              <rect x="13" y="77" width="10" height="10" rx="1" fill="#0066FF"/>
+
+              <!-- Grid Blocks -->
+              <rect x="36" y="8" width="6" height="6" fill="#0A192F"/>
+              <rect x="46" y="8" width="8" height="6" fill="#0A192F"/>
+              <rect x="58" y="8" width="6" height="6" fill="#0A192F"/>
+              
+              <rect x="36" y="20" width="10" height="6" fill="#0A192F"/>
+              <rect x="52" y="20" width="8" height="8" fill="#F59E0B"/>
+              
+              <rect x="8" y="36" width="8" height="6" fill="#0A192F"/>
+              <rect x="20" y="36" width="10" height="6" fill="#0A192F"/>
+              <rect x="36" y="36" width="28" height="28" rx="4" fill="#0A192F"/>
+              <!-- Center Logo Tag -->
+              <rect x="42" y="42" width="16" height="16" rx="2" fill="#0066FF"/>
+              <text x="50" y="53" font-size="7" font-weight="900" fill="white" text-anchor="middle">SMS</text>
+              
+              <rect x="69" y="36" width="8" height="6" fill="#0A192F"/>
+              <rect x="82" y="36" width="10" height="8" fill="#0A192F"/>
+              
+              <rect x="8" y="48" width="8" height="8" fill="#F59E0B"/>
+              <rect x="22" y="48" width="8" height="6" fill="#0A192F"/>
+              <rect x="70" y="48" width="12" height="6" fill="#0A192F"/>
+              <rect x="86" y="48" width="6" height="6" fill="#0A192F"/>
+
+              <rect x="36" y="70" width="6" height="6" fill="#0A192F"/>
+              <rect x="48" y="70" width="12" height="6" fill="#0A192F"/>
+              <rect x="66" y="70" width="8" height="8" fill="#0A192F"/>
+              <rect x="78" y="70" width="14" height="6" fill="#0A192F"/>
+
+              <rect x="36" y="82" width="10" height="10" fill="#0066FF"/>
+              <rect x="52" y="82" width="6" height="8" fill="#0A192F"/>
+              <rect x="64" y="82" width="14" height="10" fill="#F59E0B"/>
+              <rect x="84" y="82" width="8" height="8" fill="#0A192F"/>
+            </svg>
+
+            <div class="text-[10px] font-black text-slate-900 mt-1 uppercase tracking-wider">
+              Sourabh Mobile Shop QR
+            </div>
+          </div>
+
+          <!-- Direct UPI Details -->
+          <div class="space-y-1.5">
+            <div class="text-xs font-bold text-slate-700">
+              Shop UPI Number / ID:
+            </div>
+            
+            <div class="inline-flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-slate-300 shadow-sm">
+              <span class="font-heading font-black text-sm text-slate-900">9835557572</span>
+              <button 
+                type="button" 
+                onclick="CheckoutController.copyUpi('9835557572')" 
+                class="text-blue-600 hover:text-blue-800 text-xs font-bold px-2 py-0.5 rounded bg-blue-50 hover:bg-blue-100 transition-colors"
+                title="Copy UPI Number"
+              >
+                <i class="fa-solid fa-copy mr-1"></i> Copy
+              </button>
+            </div>
+
+            <div class="text-[11px] text-slate-500 font-semibold">
+              UPI ID: <span class="font-bold text-slate-800">9835557572@upi</span> • Name: <strong>Sourabh Kumar</strong>
+            </div>
+          </div>
+
+          <!-- Total Amount Tag -->
+          <div class="bg-blue-50/80 p-2.5 rounded-xl border border-blue-200">
+            <div class="text-[11px] text-slate-600 font-medium">Exact Amount to Pay:</div>
+            <div id="checkout-qr-amount" class="font-heading font-black text-2xl text-blue-900">
+              ₹0
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Verification Notice Message -->
+        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium flex items-start gap-2.5">
+          <i class="fa-solid fa-circle-info text-amber-600 text-base flex-shrink-0 mt-0.5"></i>
+          <div>
+            <strong>Notice:</strong> After payment, your payment will be verified by the shop before dispatch.
+          </div>
+        </div>
+
+        <!-- "I HAVE PAID" Button -->
+        <button 
+          id="btn-i-have-paid"
+          type="button" 
+          onclick="CheckoutController.handleIHavePaid()"
+          class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black text-base shadow-xl hover:shadow-emerald-500/25 transition-all flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
+        >
+          <i class="fa-solid fa-circle-check text-lg text-amber-300"></i>
+          <span>I HAVE PAID</span>
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- =========================================================================
+     PAYMENT CONFIRMATION STATE MODAL / OVERLAY
+     ========================================================================= -->
+<div id="payment-verification-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+  <div class="relative w-full max-w-md bg-white rounded-3xl shadow-2xl p-6 sm:p-8 text-center space-y-5 animate-in zoom-in-95 duration-200 border border-slate-200">
+    
+    <!-- Animated Status Icon -->
+    <div class="w-20 h-20 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-3xl mx-auto shadow-inner border-2 border-amber-300 animate-pulse">
+      <i class="fa-solid fa-hourglass-half"></i>
+    </div>
+
+    <div>
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-black uppercase tracking-wider mb-2">
+        <span>STATUS: PAYMENT VERIFICATION PENDING</span>
+      </div>
+
+      <h3 class="font-heading font-black text-xl sm:text-2xl text-slate-900">
+        ✓ Payment information submitted
+      </h3>
+
+      <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+        Your payment is waiting for shop verification. Sourabh Mobile Shop will verify your UPI receipt and pack your order for <strong>10-minute local delivery</strong>.
+      </p>
+    </div>
+
+    <!-- Generated Order ID Badge -->
+    <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1">
+      <div class="text-[11px] font-bold text-slate-400 uppercase">Your Order Number</div>
+      <div id="modal-order-number" class="font-heading font-black text-2xl text-blue-900">
+        #SM1024
+      </div>
+      <div class="text-xs text-emerald-600 font-bold">Estimated Delivery: 10–15 Minutes</div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="grid grid-cols-2 gap-3 pt-2">
+      <a 
+        id="modal-track-btn"
+        href="{% url 'shop:orders' %}" 
+        class="py-3.5 px-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-1.5"
+      >
+        <span>TRACK ORDER</span>
+        <i class="fa-solid fa-arrow-right text-xs"></i>
+      </a>
+
+      <a 
+        href="{% url 'shop:shop' %}" 
+        class="py-3.5 px-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm transition-colors flex items-center justify-center"
+      >
+        Shop More
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const CheckoutController = {
+  init() {
+    this.renderCheckoutItems();
+  },
+
+  renderCheckoutItems() {
+    const container = document.getElementById('checkout-items-list');
+    const subtotalEl = document.getElementById('checkout-subtotal');
+    const deliveryEl = document.getElementById('checkout-delivery');
+    const totalEl = document.getElementById('checkout-total');
+    const qrAmountEl = document.getElementById('checkout-qr-amount');
+
+    if (!container) return;
+
+    const items = Cart.getItems();
+    if (items.length === 0) {
+      container.innerHTML = `
+        <div class="text-center py-6 text-xs text-slate-400">
+          Your cart is empty. <a href="/shop/" class="text-blue-600 font-bold underline">Add items</a>
+        </div>
+      `;
+      return;
+    }
+
+    const subtotal = Cart.getSubtotal();
+    const deliveryFee = Cart.getDeliveryFee();
+    const total = Cart.getTotal();
+
+    container.innerHTML = items.map(it => `
+      <div class="flex items-center justify-between gap-3 p-2.5 bg-slate-50 rounded-2xl border border-slate-100">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img src="${it.image}" alt="${it.name}" class="w-12 h-12 rounded-xl object-contain bg-white border border-slate-200 p-1 flex-shrink-0" />
+          <div class="min-w-0">
+            <h4 class="text-xs font-bold text-slate-900 truncate">${it.name}</h4>
+            <div class="text-[10px] text-slate-500 font-semibold">${it.qty} × ₹${it.price}</div>
+          </div>
+        </div>
+        <div class="text-xs font-black text-slate-950 flex-shrink-0">
+          ₹${it.price * it.qty}
+        </div>
+      </div>
+    `).join('');
+
+    if (subtotalEl) subtotalEl.textContent = `₹${subtotal}`;
+    if (deliveryEl) {
+      deliveryEl.textContent = deliveryFee === 0 ? 'FREE' : `₹${deliveryFee}`;
+      deliveryEl.className = deliveryFee === 0 ? 'font-bold text-emerald-600' : 'font-semibold text-slate-800';
+    }
+    if (totalEl) totalEl.textContent = `₹${total}`;
+    if (qrAmountEl) qrAmountEl.textContent = `₹${total}`;
+  },
+
+  copyUpi(text) {
+    navigator.clipboard?.writeText(text);
+    Toast.show(`Copied UPI Number: ${text}`, 'success');
+  },
+
+  useCurrentLocation() {
+    const btn = document.getElementById('checkout-gps-btn');
+    const addrInput = document.getElementById('checkout-fulladdress');
+    const landmarkInput = document.getElementById('checkout-landmark');
+
+    if (btn) {
+      btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-2"></i> Detecting GPS in Dehri...';
+    }
+
+    setTimeout(() => {
+      if (addrInput) addrInput.value = 'Dehri Bazar, Main Market Area (Live GPS)';
+      if (landmarkInput) landmarkInput.value = 'Near Sourabh Mobile Shop, Dehri-on-Sone';
+      if (btn) {
+        btn.innerHTML = '<i class="fa-solid fa-location-crosshairs text-emerald-600 mr-2"></i> Location Detected: Dehri Bazar';
+      }
+      Toast.show('Location detected: Dehri Bazar, Dehri-on-Sone', 'success');
+    }, 700);
+  },
+
+  handleIHavePaid() {
+    const items = Cart.getItems();
+    if (items.length === 0) {
+      Toast.show('Your cart is empty! Add products first.', 'info');
+      return;
+    }
+
+    const name = document.getElementById('checkout-fullname')?.value.trim() || 'Valued Customer';
+    const mobile = document.getElementById('checkout-mobile')?.value.trim() || '9835557572';
+    const address = document.getElementById('checkout-fulladdress')?.value.trim() || 'Dehri Bazar, Dehri-on-Sone';
+    const landmark = document.getElementById('checkout-landmark')?.value.trim() || 'Dehri';
+
+    const orderNumber = 'SM' + Math.floor(1000 + Math.random() * 9000);
+    const subtotal = Cart.getSubtotal();
+    const deliveryFee = Cart.getDeliveryFee();
+    const total = Cart.getTotal();
+
+    const order = {
+      id: orderNumber,
+      date: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + ', Today',
+      timestamp: Date.now(),
+      status: 'PAYMENT VERIFICATION PENDING',
+      statusStep: 2,
+      paymentMethod: 'Direct Shop UPI / QR',
+      items: items,
+      subtotal: subtotal,
+      deliveryFee: deliveryFee,
+      total: total,
+      customer: {
+        name: name,
+        mobile: mobile,
+        address: address,
+        landmark: landmark
+      },
+      eta: '10–15 minutes'
+    };
+
+    // Save to localStorage
+    const allOrders = JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS) || '[]');
+    allOrders.unshift(order);
+    localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(allOrders));
+    localStorage.setItem(STORAGE_KEYS.ACTIVE_ORDER, JSON.stringify(order));
+
+    // Clear Cart
+    Cart.clearCart();
+
+    // Show Confirmation Modal
+    const modal = document.getElementById('payment-verification-modal');
+    const modalOrderNo = document.getElementById('modal-order-number');
+    if (modalOrderNo) modalOrderNo.textContent = '#' + orderNumber;
+    if (modal) {
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    Toast.show(`✓ Payment information submitted for #${orderNumber}`, 'success');
+  }
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  CheckoutController.init();
+});
+</script>
+{% endblock %}

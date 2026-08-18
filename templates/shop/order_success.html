@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+
+  <!-- Success Card -->
+  <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-xl text-center space-y-6">
+    
+    <!-- Top Green Success Badge -->
+    <div class="w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto shadow-inner border-2 border-emerald-300">
+      <i class="fa-solid fa-circle-check"></i>
+    </div>
+
+    <div>
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-black uppercase tracking-wider mb-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 live-dot"></span>
+        <span>Order Received at Sourabh Mobile Shop</span>
+      </div>
+
+      <h1 class="font-heading font-black text-2xl sm:text-3xl text-slate-900">
+        Order Placed Successfully!
+      </h1>
+
+      <p class="text-xs sm:text-sm text-slate-600 max-w-md mx-auto mt-2 leading-relaxed font-medium">
+        Thank you for ordering with Sourabh Mobile Shop. Your order has been placed and is currently awaiting manual UPI verification.
+      </p>
+    </div>
+
+    <!-- Order Number & ETA Banner -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200 text-left">
+      <div>
+        <span class="text-[11px] font-bold text-slate-400 uppercase">Order Number</span>
+        <div id="success-order-number" class="font-heading font-black text-xl sm:text-2xl text-blue-900">
+          #SM1024
+        </div>
+      </div>
+
+      <div class="sm:text-right">
+        <span class="text-[11px] font-bold text-slate-400 uppercase">Estimated Fast Delivery</span>
+        <div class="font-heading font-black text-xl sm:text-2xl text-emerald-700">
+          ⚡ 10–15 Minutes
+        </div>
+      </div>
+    </div>
+
+    <!-- 6-Stage Timeline Visual Tracker -->
+    <div class="space-y-4 pt-4 border-t border-slate-100 text-left">
+      <h3 class="font-heading font-bold text-slate-900 text-sm uppercase tracking-wider text-center sm:text-left">
+        Order Milestones Progress
+      </h3>
+
+      <div class="space-y-3">
+        <!-- Stage 1: Order Placed (Done) -->
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs font-bold shadow-sm">
+            <i class="fa-solid fa-check"></i>
+          </div>
+          <div>
+            <div class="font-bold text-xs sm:text-sm text-slate-900">✓ Order Placed</div>
+            <div class="text-[11px] text-slate-400">Order recorded in system</div>
+          </div>
+        </div>
+
+        <!-- Stage 2: Payment Verification (Active) -->
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center text-xs font-bold shadow-sm animate-pulse">
+            <i class="fa-solid fa-hourglass-half"></i>
+          </div>
+          <div>
+            <div class="font-bold text-xs sm:text-sm text-amber-800">● Payment Verification Pending</div>
+            <div class="text-[11px] text-slate-500">Shop owner verifying UPI payment (9835557572)</div>
+          </div>
+        </div>
+
+        <!-- Stage 3: Order Confirmed -->
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center text-xs font-bold">
+            <i class="fa-solid fa-circle text-[8px]"></i>
+          </div>
+          <div>
+            <div class="font-semibold text-xs sm:text-sm text-slate-500">○ Order Confirmed</div>
+            <div class="text-[11px] text-slate-400">Shop confirms dispatch queue</div>
+          </div>
+        </div>
+
+        <!-- Stage 4: Preparing Order -->
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center text-xs font-bold">
+            <i class="fa-solid fa-circle text-[8px]"></i>
+          </div>
+          <div>
+            <div class="font-semibold text-xs sm:text-sm text-slate-500">○ Preparing Order</div>
+            <div class="text-[11px] text-slate-400">Packing at Sourabh Mobile Shop, Dehri Bazar</div>
+          </div>
+        </div>
+
+        <!-- Stage 5: Out for Delivery -->
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center text-xs font-bold">
+            <i class="fa-solid fa-circle text-[8px]"></i>
+          </div>
+          <div>
+            <div class="font-semibold text-xs sm:text-sm text-slate-500">○ Out for Delivery</div>
+            <div class="text-[11px] text-slate-400">Handed to local partner for doorstep delivery</div>
+          </div>
+        </div>
+
+        <!-- Stage 6: Delivered -->
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center text-xs font-bold">
+            <i class="fa-solid fa-circle text-[8px]"></i>
+          </div>
+          <div>
+            <div class="font-semibold text-xs sm:text-sm text-slate-500">○ Delivered</div>
+            <div class="text-[11px] text-slate-400">Received at your address</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Description note -->
+    <div class="p-3.5 rounded-2xl bg-blue-50/70 text-xs text-blue-900 border border-blue-200 text-center font-medium">
+      "Your order will be prepared at Sourabh Mobile Shop and handed to the local delivery partner for delivery."
+    </div>
+
+    <!-- Actions -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+      <a 
+        href="{% url 'shop:orders' %}" 
+        class="py-3.5 px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2"
+      >
+        <i class="fa-solid fa-location-crosshairs"></i>
+        <span>TRACK ORDER</span>
+      </a>
+
+      <a 
+        href="{% url 'shop:shop' %}" 
+        class="py-3.5 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm transition-colors flex items-center justify-center"
+      >
+        <span>CONTINUE SHOPPING</span>
+      </a>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    const activeOrder = JSON.parse(localStorage.getItem('sourabh_active_tracking_order') || '{}');
+    if (activeOrder && activeOrder.id) {
+      document.getElementById('success-order-number').textContent = '#' + activeOrder.id;
+    }
+  } catch (e) {}
+});
+</script>
+{% endblock %}
